@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>字字练写 ZiziWrite</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+main.wrap{padding-block:clamp(28px,6vw,64px)}
+ol{padding-left:1.3em}li{margin:8px 0}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.go a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.go a.main{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+</head>
+<body>
+<!-- 字帖上的二维码打开的页面。装了字字练写的设备会直接打开 App，看不到这里。
+     网址里 # 后面是这张字帖的编号，只留在浏览器里，不会发到服务器。 -->
+<main class="wrap">
+  <h1 id="title">这是字字练写的字帖</h1>
+  <p id="lead">请用字字练写拍照批改。</p>
+  <ol>
+    <li id="s1">打开字字练写，选好孩子。</li>
+    <li id="s2">点右上角的拍照按钮，把写好的这一页拍下来。</li>
+  </ol>
+  <div class="go">
+    <a class="main" id="open" href="ziziwrite://p/">打开字字练写</a>
+    <a id="get" href="https://apps.apple.com/app/id6843187774">在 App Store 下载</a>
+  </div>
+  <p class="en" id="note">这个二维码不含孩子的名字。这个页面不收集任何信息。</p>
+</main>
+<footer><div class="wrap"><a href="../index.html">ziziwrite.com</a></div></footer>
+<script>
+const T={
+en:["This is a ZiziWrite practice sheet","Use ZiziWrite to check it with a photo.","Open ZiziWrite and choose a child.","Tap the camera button at the top right and take a photo of the finished page.","Open ZiziWrite","Get it on the App Store","This code does not contain your child’s name. This page collects nothing."],
+es:["Esta es una hoja de práctica de ZiziWrite","Usa ZiziWrite para corregirla con una foto.","Abre ZiziWrite y elige al niño.","Toca el botón de cámara arriba a la derecha y haz una foto de la página terminada.","Abrir ZiziWrite","Descargar en el App Store","Este código no contiene el nombre del niño. Esta página no recopila nada."],
+fr:["Ceci est une feuille d’exercice ZiziWrite","Utilisez ZiziWrite pour la corriger avec une photo.","Ouvrez ZiziWrite et choisissez l’enfant.","Touchez le bouton de l’appareil photo en haut à droite et photographiez la page terminée.","Ouvrir ZiziWrite","Télécharger dans l’App Store","Ce code ne contient pas le nom de l’enfant. Cette page ne collecte rien."],
+vi:["Đây là trang luyện chữ của ZiziWrite","Dùng ZiziWrite để chấm bài bằng ảnh.","Mở ZiziWrite và chọn bé.","Chạm nút chụp ảnh ở góc trên bên phải rồi chụp trang đã viết xong.","Mở ZiziWrite","Tải trên App Store","Mã này không có tên của bé. Trang này không thu thập gì."],
+ko:["ZiziWrite 글씨 연습지입니다","ZiziWrite로 사진을 찍어 채점하세요.","ZiziWrite를 열고 아이를 고르세요.","오른쪽 위 사진 버튼을 누르고 다 쓴 페이지를 찍으세요.","ZiziWrite 열기","App Store에서 받기","이 코드에는 아이 이름이 없습니다. 이 페이지는 아무 정보도 모으지 않습니다."],
+ja:["ZiziWrite の練習シートです","ZiziWrite で写真を撮って採点してください。","ZiziWrite を開いて、お子さんを選びます。","右上の撮影ボタンを押して、書き終えたページを撮ります。","ZiziWrite を開く","App Store でダウンロード","このコードにお子さんの名前は入っていません。このページは何も収集しません。"]};
+const l=(navigator.language||"zh").slice(0,2).toLowerCase(),t=T[l]||(l==="zh"?null:T.en);
+if(t){document.documentElement.lang=T[l]?l:"en";["title","lead","s1","s2","open","get","note"].forEach((k,i)=>document.getElementById(k).textContent=t[i])}
+const code=location.hash.slice(1);
+if(/^ZZW2\/[0-9A-Za-z\/_-]+$/.test(code))document.getElementById("open").href="ziziwrite://p/"+code;
+</script>
+</body>
+</html>

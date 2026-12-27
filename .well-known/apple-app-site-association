@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["KKU9D78XG5.com.kidsaigame101.zizipad"],
+        "components": [
+          { "/": "/p/", "comment": "Practice sheet QR codes" },
+          { "/": "/p", "comment": "Practice sheet QR codes" }
+        ]
+      }
+    ]
+  }
+}
