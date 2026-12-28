@@ -186,6 +186,7 @@ html:not([lang^="zh"]) .only-other{display:block!important}
 .books{padding:clamp(56px,8vw,104px) 0 0}
 .books h2,.phones h2,.next h2{font-size:clamp(30px,4.2vw,48px)}
 .book-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,28px);margin-top:36px}
+.book-row.one{grid-template-columns:minmax(0,860px);justify-content:center}
 .shot{margin:0}
 .shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--rule);box-shadow:var(--shadow)}
 figcaption{margin-top:12px;color:var(--mute);font-size:15px;text-align:center}
@@ -321,9 +322,8 @@ h2,h3.big{text-wrap:balance}
   <div class="wrap">
     <h2 data-i="bkH">课本之外，想学就加一本</h2>
     <p class="sub" data-i="bkP">统编版小学语文一至六年级，新版和 2019 版都在书架上。课外书想学哪本，再下载哪本；不想要了可以移走，写过的字都留着。</p>
-    <div class="book-row">
+    <div class="book-row one"><!-- “添加丛书”的新截图来了以后，去掉 one，把第二张放回来 -->
       <figure class="shot"><img class="only-zh" src="img/shelf-zh.jpg" alt="App 截图：书架，选一套教材" loading="lazy"><img class="only-other" src="img/shelf-en.jpg" alt="App screenshot: the bookshelf" loading="lazy"><figcaption data-i="bkc1">书架：从上次学到的地方接着学</figcaption></figure>
-      <figure class="shot"><img class="only-zh" src="img/add-zh.jpg" alt="App 截图：可以下载的课外书" loading="lazy"><img class="only-other" src="img/add-en.jpg" alt="App screenshot: extra books to download" loading="lazy"><figcaption data-i="bkc2">添加书系：点一下就能下载</figcaption></figure>
     </div>
     <div class="shelves">
       <article><span class="v14" data-i="v14">1.4.0 新增</span><h3 data-i="bk1h">古文</h3><p data-i="bk1p">诗经选、唐诗、宋元明清诗、三字经（选）、百家姓、千字文</p></article>
