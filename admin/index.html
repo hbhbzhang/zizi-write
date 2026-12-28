@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>反馈管理 · 字字练写</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1>反馈管理</h1>
+    <span id="env"></span>
+    <div class="account"><div id="apple-sign-in-button"></div><div id="apple-sign-out-button"></div></div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="message" role="status">正在连接 iCloud……</p>
+  <section id="panel" hidden>
+    <div class="filters">
+      <div class="tabs" role="group" aria-label="处理状态">
+        <button type="button" data-state="open" aria-pressed="true">未处理</button>
+        <button type="button" data-state="done" aria-pressed="false">已处理</button>
+        <button type="button" data-state="all" aria-pressed="false">全部</button>
+      </div>
+      <label>类型 <select id="kind"></select></label>
+      <label>字 <input id="character" size="4" maxlength="2" autocomplete="off"></label>
+      <button type="button" id="reload">刷新</button>
+    </div>
+    <p id="count"></p>
+    <ul id="list"></ul>
+    <button type="button" id="more" hidden>再看更早的</button>
+  </section>
+</main>
+<script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
