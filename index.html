@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<!-- 1.4.0 上架那天：把下一行的 pre140 删掉，“1.4.0 即将上架”的提示和标签就都不显示了 -->
+<html lang="zh-Hans" class="pre140">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>字字练写 ZiziWrite · iPad 和 iPhone 汉字书写练习</title>
-<meta name="description" content="字字练写：跟着小学语文课本练写汉字的 iPad 和 iPhone App。笔顺动画、描红临写默写、自动打分、纸上练习拍照录入。ZiziWrite: Chinese character handwriting practice for kids on iPad and iPhone.">
+<title>字字练写 · 按课本打印，纸上写，拍照批改</title>
+<meta name="description" content="跟着小学语文课本练写汉字的 iPad 和 iPhone App：打印字帖、纸上写、拍照批改；在屏幕上写，还会标出错在哪一笔。Chinese handwriting practice on paper or iPad.">
+<meta name="apple-itunes-app" content="app-id=6843187774">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="canonical" href="https://ziziwrite.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="字字练写 · 按课本打印，纸上写，拍照批改">
+<meta property="og:description" content="跟着小学语文课本练写汉字的 iPad 和 iPhone App：打印字帖、纸上写、拍照批改；在屏幕上写，还会标出错在哪一笔。Chinese handwriting practice on paper or iPad.">
+<meta property="og:url" content="https://ziziwrite.com/">
+<meta property="og:image" content="https://ziziwrite.com/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   color-scheme:light dark;
@@ -151,16 +162,62 @@ details p{margin:0 0 16px;color:var(--mute)}
 .foot .row{display:flex;flex-wrap:wrap;gap:8px 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* 真实截图和照片 */
+.shots .ipad{padding:12px;border-radius:28px;margin-top:34%}
+.shots .ipad img{display:block;width:100%;height:auto;border-radius:18px}
+.shot-paper{position:absolute;top:0;right:4%;width:52%;height:auto;border-radius:6px;box-shadow:var(--shadow);transform:rotate(4deg)}
+.only-other{display:none!important}
+html:not([lang^="zh"]) .only-zh{display:none!important}
+html:not([lang^="zh"]) .only-other{display:block!important}
+.marks{padding:clamp(56px,8vw,104px) 0 0}
+.marks-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center}
+@media (max-width:820px){.marks-grid{grid-template-columns:1fr}}
+.marks h2{font-size:clamp(30px,4.2vw,48px)}
+.marks-shot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--rule);box-shadow:var(--shadow)}
+.art.photo{position:relative;overflow:hidden;background:#cbbba9}
+.art.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.art.photo img.whole{object-fit:contain}
+:lang(ko){word-break:keep-all}
+
+/* 1.4.0 */
+.soon,.v14{display:none}
+.pre140 .soon{display:block;margin:0 0 18px;padding:10px 14px;border-radius:12px;background:var(--amber-soft);color:var(--ink);font-size:15px;line-height:1.55;max-width:34em}
+.pre140 .v14{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:var(--ink);font-size:13px;font-weight:600}
+.books{padding:clamp(56px,8vw,104px) 0 0}
+.books h2,.phones h2,.next h2{font-size:clamp(30px,4.2vw,48px)}
+.book-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,28px);margin-top:36px}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--rule);box-shadow:var(--shadow)}
+figcaption{margin-top:12px;color:var(--mute);font-size:15px;text-align:center}
+.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.shelves article{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:20px 22px}
+.shelves h3{font-size:19px}
+.shelves p{margin:6px 0 0;color:var(--mute);font-size:15.5px}
+.own{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(48px,7vw,80px)}
+.own .big{font-size:clamp(26px,3vw,36px);font-family:var(--song);font-weight:800}
+@media (max-width:820px){.book-row,.shelves,.own{grid-template-columns:1fr}}
+.phones{padding:0 0 clamp(56px,8vw,104px)}
+.phone-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,28px);margin-top:36px}
+.phone-row figure{margin:0}
+.phone-row img{display:block;width:100%;height:auto;border-radius:26px;border:5px solid #2a2622;box-shadow:var(--shadow)}
+@media (max-width:820px){.phone-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(18px,5vw,40px));padding:0 clamp(18px,5vw,40px) 12px}.phone-row figure{flex:0 0 min(62vw,260px);scroll-snap-align:center}}
+.next{padding:clamp(56px,8vw,104px) 0 0}
+.next article{border-style:dashed}
+h2,h3.big{text-wrap:balance}
+@media (max-width:1080px){.links a{padding:6px 7px;font-size:14px}}
+@media (max-width:920px){.links{display:none}#lang{margin-left:auto}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#top"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#b8382a"/><rect x="5" y="5" width="30" height="30" rx="4" fill="none" stroke="#fff8ef" stroke-width="1.6"/><text x="20" y="28.5" text-anchor="middle" font-family="Songti SC,STSong,serif" font-size="22" font-weight="700" fill="#fff8ef">字</text></svg><span data-i="brand">字字练写</span></a>
+    <a class="brand" href="#top"><img src="img/icon.png" width="36" height="36" alt="" style="border-radius:22.5%"><span data-i="brand">字字练写</span></a>
     <nav class="links">
       <a href="#paper" data-i="navPaper">纸上练习</a>
+      <a href="#books" data-i="navBooks">教材</a>
       <a href="#features" data-i="navFeatures">功能</a>
+      <a href="#next" data-i="navNext">即将推出</a>
       <a href="#parents" data-i="navParents">家长</a>
       <a href="#faq" data-i="navFaq">常见问题</a>
       <a href="#contact" data-i="navContact">联系</a>
@@ -176,118 +233,117 @@ details p{margin:0 0 16px;color:var(--mute)}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <p class="soon" data-i="soonNote">1.4.0 即将上架。这里的介绍和截图都是 1.4.0，App Store 上现在是 1.3.0。</p>
       <p class="eyebrow" data-i="eyebrow">iPad · iPhone · 小学语文课本同步</p>
-      <h1 data-i="h1">一笔一画，<br>把字写好</h1>
-      <p class="lead" data-i="lead">跟着课本学新字，按遗忘曲线复习，写完自动打分。现在，纸上写的字也能拍张照片自动录入。</p>
+      <h1 data-i="h1">按课本打印，<br>纸上写，<br>拍照批改</h1>
+      <p class="lead" data-i="lead">孩子用铅笔在纸上写，你拍一张照片，每一格自动批改、记下进度，到时间再安排复查。想在屏幕上写也行，写完直接标出错在哪一笔。</p>
       <div class="cta">
         <a class="btn primary" href="https://apps.apple.com/app/id6843187774" data-i="ctaStore">在 App Store 下载</a>
-        <a class="btn ghost" href="#paper" data-i="ctaPaper">看看纸上练习 →</a>
+        <a class="btn ghost" href="#paper" data-i="ctaPaper">看看怎么用 →</a>
       </div>
       <ul class="facts">
         <li data-i="f1">iPadOS / iOS 17 及以上</li>
-        <li data-i="f2">无广告 · 无账号</li>
-        <li data-i="f3">不收集个人信息</li>
+        <li data-i="f2">现在免费 · 无广告 · 无账号</li>
+        <li data-i="f3">练习记录只在你的设备和 iCloud 里</li>
         <li data-i="f4">7 种界面语言</li>
       </ul>
     </div>
 
-    <div class="device" aria-hidden="true">
-      <div class="ipad">
-        <div class="screen">
-          <div class="scr-head"><b>春</b><span class="py">chūn</span><span class="pill">4 / 8</span></div>
-          <div class="cells">
-            <svg viewBox="0 0 100 100"><use href="#grid"/><text x="50" y="78" class="ghost">春</text><text x="50" y="78" class="ink">春</text></svg>
-            <svg viewBox="0 0 100 100"><use href="#grid"/><text x="50" y="78" class="ink">春</text></svg>
-            <svg viewBox="0 0 100 100"><use href="#grid"/><text x="50" y="78" class="ink">春</text></svg>
-            <svg viewBox="0 0 100 100" class="active"><use href="#grid"/><text x="50" y="78" class="ink half">春</text></svg>
-          </div>
-          <div class="score"><span class="num">96</span><span data-i="scoreTxt">写得真好！</span></div>
-        </div>
-      </div>
-      <div class="pencil"></div>
+    <div class="device shots">
+      <img class="shot-paper" src="img/sheet.jpg" alt="" width="900" height="1159">
+      <div class="ipad"><img class="only-zh" src="img/scan-full-zh.jpg" alt="App 截图：拍照批改的结果"><img class="only-other" src="img/scan-full-en.jpg" alt="App screenshot: a worksheet checked from a photo"></div>
     </div>
   </div>
 </section>
 
 <section class="paper" id="paper">
   <div class="wrap">
-    <p class="tag" data-i="pTag">1.1 新功能</p>
-    <h2 data-i="pH">纸上写字，拍照自动打分</h2>
-    <p class="sub" data-i="pSub">孩子还是用铅笔在纸上写，家长只需拍一张照片。每个格子自动识别、打分，并计入复习进度。不用扫描仪，也不用一个个输入。</p>
+    <p class="tag" data-i="pTag">三步完成</p>
+    <h2 data-i="pH">纸上写字，拍照批改</h2>
+    <p class="sub" data-i="pSub">还是熟悉的纸和铅笔。不用扫描仪，也不用一个个输入。分数只是参考，过没过关，家长说了算。</p>
 
     <ol class="steps">
       <li>
-        <figure class="art">
-          <svg viewBox="0 0 220 160">
-            <rect x="40" y="8" width="140" height="146" rx="4" class="sheet"/>
-            <rect x="46" y="14" width="10" height="10" class="mk"/><rect x="164" y="14" width="10" height="10" class="mk"/>
-            <rect x="46" y="138" width="10" height="10" class="mk"/><rect x="164" y="138" width="10" height="10" class="mk"/>
-            <g class="wsgrid">
-              <rect x="52" y="34" width="116" height="29"/><rect x="52" y="69" width="116" height="29"/><rect x="52" y="104" width="116" height="29"/>
-              <path d="M81 34v29M110 34v29M139 34v29M81 69v29M110 69v29M139 69v29M81 104v29M110 104v29M139 104v29"/>
-            </g>
-            <g class="wsch"><text x="66.5" y="57">春</text><text x="66.5" y="92">天</text><text x="66.5" y="127">花</text></g>
-            <g class="wslight"><text x="95.5" y="57">春</text><text x="95.5" y="92">天</text><text x="95.5" y="127">花</text></g>
-            <g class="wshand"><text x="124.5" y="57">春</text><text x="124.5" y="92">天</text><text x="153.5" y="57">春</text></g>
-          </svg>
-        </figure>
+        <figure class="art photo"><img class="only-zh" src="img/print-zh.jpg" alt="App 截图：选好一周的字，准备打印"><img class="only-other" src="img/print-en.jpg" alt="App screenshot: a week of characters ready to print"></figure>
         <h3><span class="n">1</span><span data-i="s1h">打印字帖</span></h3>
-        <p data-i="s1p">在任意学习页点“打印字帖”，A4 或 Letter，每行 8 格。</p>
+        <p data-i="s1p">选好课本，点“纸上练”：今天的字、一周的字，或者自己选的字，打印前先让你确认。A4 或 Letter 都行，也可以存成 PDF 拿去打印。</p>
       </li>
       <li>
-        <figure class="art">
-          <svg viewBox="0 0 220 160">
-            <rect x="58" y="6" width="104" height="148" rx="12" class="tab"/>
-            <rect x="64" y="14" width="92" height="132" rx="6" class="tabscr"/>
-            <g class="wsgrid sm"><rect x="74" y="44" width="72" height="18"/><rect x="74" y="66" width="72" height="18"/><rect x="74" y="88" width="72" height="18"/>
-              <path d="M92 44v18M110 44v18M128 44v18M92 66v18M110 66v18M128 66v18M92 88v18M110 88v18M128 88v18"/></g>
-            <g class="vf"><path d="M70 30h12M70 30v12M150 30h-12M150 30v12M70 120h12M70 120v-12M150 120h-12M150 120v-12"/></g>
-            <circle cx="110" cy="134" r="7" class="shutter"/>
-          </svg>
-        </figure>
+        <figure class="art photo"><img class="whole" src="img/sheet.jpg" alt="写好的整张字帖，四个角有黑方块 / A finished worksheet with four corner squares"></figure>
         <h3><span class="n">2</span><span data-i="s2h">拍一张照片</span></h3>
-        <p data-i="s2p">用 iPad 或 iPhone 相机扫一下字帖上的二维码，直接打开拍照录入；也可以在 App 里点“录入纸上练习”。四个角的黑方块要拍进去。</p>
+        <p data-i="s2p">用 iPad 或 iPhone 相机扫一下字帖上的二维码，或者在“纸上练”里点“拍照批改”。横着拍、倒着拍都能认，四个角的黑方块要拍进去。</p>
       </li>
       <li>
-        <figure class="art">
-          <svg viewBox="0 0 220 160">
-            <rect x="30" y="20" width="160" height="120" rx="12" class="card"/>
-            <g class="res">
-              <g transform="translate(44 36)"><rect width="30" height="30" rx="6" class="ok"/><text x="15" y="23">春</text></g>
-              <g transform="translate(80 36)"><rect width="30" height="30" rx="6" class="ok"/><text x="15" y="23">春</text></g>
-              <g transform="translate(116 36)"><rect width="30" height="30" rx="6" class="ok"/><text x="15" y="23">春</text></g>
-              <g transform="translate(152 36)"><rect width="30" height="30" rx="6" class="ok"/><text x="15" y="23">春</text></g>
-              <g transform="translate(44 74)"><rect width="30" height="30" rx="6" class="ok"/><text x="15" y="23">天</text></g>
-              <g transform="translate(80 74)"><rect width="30" height="30" rx="6" class="re"/><text x="15" y="23">天</text></g>
-              <g transform="translate(116 74)"><rect width="30" height="30" rx="6" class="ok"/><text x="15" y="23">天</text></g>
-              <g transform="translate(152 74)"><rect width="30" height="30" rx="6" class="sk"/></g>
-            </g>
-            <rect x="44" y="114" width="64" height="12" rx="6" class="okpill"/><rect x="114" y="114" width="36" height="12" rx="6" class="repill"/>
-          </svg>
-        </figure>
-        <h3><span class="n">3</span><span data-i="s3h">每格自动打分</span></h3>
-        <p data-i="s3p">认出是谁的哪一页，给每格打分；空格自动跳过，家长可以批量调整。</p>
+        <figure class="art photo"><img class="only-zh" src="img/scan-zh.jpg" alt="App 截图：每一格的批改结果"><img class="only-other" src="img/scan-en.jpg" alt="App screenshot: a result for every box"></figure>
+        <h3><span class="n">3</span><span data-i="s3h">每一格自动批改</span></h3>
+        <p data-i="s3p">认出是谁的哪一页，写错字、少一笔都会标成“再练练”，空格自动跳过。你可以把任何一格改成“过关”或“再练练”。</p>
       </li>
     </ol>
 
     <ul class="paper-notes">
-      <li data-i="pn1">结果算进今日复习、布置的任务、复习进度和成就，和在 App 里写的一样。</li>
+      <li data-i="pn1">纸上写的和在 App 里写的一样，都算进复查、布置的任务和成就。</li>
       <li data-i="pn2">同一张纸重复拍照时，会先问你要覆盖、跳过还是都保留。</li>
       <li data-i="pn3">字帖上印有识别码，几个孩子的字帖混在一起也不会认错。</li>
+      <li data-i="pn4">照片里看不出笔顺，所以纸上练习的笔顺不扣分。</li>
     </ul>
+  </div>
+</section>
+
+<section class="marks" id="marks">
+  <div class="wrap marks-grid">
+    <div>
+      <span class="v14" data-i="v14">1.4.0 新增</span>
+      <h2 data-i="mkH">在屏幕上写，<br>指出错在哪一笔</h2>
+      <p class="sub" data-i="mkP">写完马上打分。写反、写歪、漏掉的笔画，直接标在你写的字上，不用猜错在哪里。</p>
+      <p class="sub" data-i="mkP2">描红、临写、默写都可以。iPad 上推荐用 Apple Pencil，iPhone 上用手指写。</p>
+    </div>
+    <div class="marks-shot"><img class="only-zh" src="img/mark-zh.jpg" alt="App 截图：“天”字写完后，标出写反的第 1 笔"><img class="only-other" src="img/mark-en.jpg" alt="App screenshot: the character 天 with its first stroke marked as written backwards"></div>
+  </div>
+</section>
+
+<section class="books" id="books">
+  <div class="wrap">
+    <h2 data-i="bkH">课本之外，想学就加一本</h2>
+    <p class="sub" data-i="bkP">统编版小学语文一至六年级，新版和 2019 版都在书架上。课外书想学哪本，再下载哪本；不想要了可以移走，写过的字都留着。</p>
+    <div class="book-row">
+      <figure class="shot"><img class="only-zh" src="img/shelf-zh.jpg" alt="App 截图：书架，选一套教材" loading="lazy"><img class="only-other" src="img/shelf-en.jpg" alt="App screenshot: the bookshelf" loading="lazy"><figcaption data-i="bkc1">书架：从上次学到的地方接着学</figcaption></figure>
+      <figure class="shot"><img class="only-zh" src="img/add-zh.jpg" alt="App 截图：可以下载的课外书" loading="lazy"><img class="only-other" src="img/add-en.jpg" alt="App screenshot: extra books to download" loading="lazy"><figcaption data-i="bkc2">添加书系：点一下就能下载</figcaption></figure>
+    </div>
+    <div class="shelves">
+      <article><span class="v14" data-i="v14">1.4.0 新增</span><h3 data-i="bk1h">古文</h3><p data-i="bk1p">唐诗、宋元明清诗、三字经（选）、百家姓（前 80 姓）、千字文</p></article>
+      <article><span class="v14" data-i="v14">1.4.0 新增</span><h3 data-i="bk2h">趣味识字</h3><p data-i="bk2p">身边的事物、大自然、节气和节日、成语故事、容易写混的字</p></article>
+      <article><span class="v14" data-i="v14">1.4.0 新增</span><h3 data-i="bk3h">常用字扩充</h3><p data-i="bk3p">课本以外的常用字，按水和植物、手脚和身体、动物和金石等分成 5 本</p></article>
+    </div>
+    <div class="own">
+      <div><h3 class="big" data-i="ft7h">自己编一本教材</h3><p class="sub" data-i="ft7p">中文学校用别的教材？把每一课的生字贴进去，重复的字自动去掉，马上就能练习和打印。</p></div>
+      <figure class="shot"><img class="only-zh" src="img/custom-zh.jpg" alt="App 截图：输入每一课的生字，编成自己的教材" loading="lazy"><img class="only-other" src="img/custom-en.jpg" alt="App screenshot: typing in the characters for each lesson" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
 <section class="features" id="features">
   <div class="wrap">
-    <h2 data-i="ftH">每天十分钟，学得进、记得住</h2>
+    <h2 data-i="ftH">一个字，从认识到彻底掌握</h2>
     <div class="grid">
-      <article><div class="ico">课</div><h3 data-i="ft1h">跟课本学</h3><p data-i="ft1p">统编版一至六年级生字表，按课本顺序每天学几个新字，也可以自定义课本。</p></article>
-      <article><div class="ico">复</div><h3 data-i="ft2h">今日复习</h3><p data-i="ft2p">学过的字到时间就再写一遍，写得不好的先写，按遗忘曲线安排。</p></article>
+      <article><div class="ico">课</div><h3 data-i="ft1h">跟课本学</h3><p data-i="ft1p">收录统编版小学语文一至六年级的生字，新版和 2019 版都有。先选一册，学习、复查、测验都在这本书里。</p></article>
+      <article><div class="ico">复</div><h3 data-i="ft2h">复查阶梯</h3><p data-i="ft2p">已掌握的字隔 1、3、7、14、30 天各默写一次，都过关就是“彻底掌握”。没过的，第二天再来。</p></article>
       <article><div class="ico">笔</div><h3 data-i="ft3h">笔顺动画和读音</h3><p data-i="ft3p">每个字都有笔顺动画、拼音朗读、字义、组词和例句。</p></article>
-      <article><div class="ico">写</div><h3 data-i="ft4h">描红、临写、默写</h3><p data-i="ft4p">用 Apple Pencil 书写，写完自动检查笔画和笔顺，给出分数和小提示。</p></article>
-      <article><div class="ico">测</div><h3 data-i="ft5h">测试</h3><p data-i="ft5p">多种题型，重点考最近 7 天学的字，也会考到该复习的字。</p></article>
+      <article><div class="ico">锋</div><h3 data-i="ft8h">毛笔和钢笔</h3><p data-i="ft8p">毛笔看得出起笔、顿笔和笔锋，也可以换成钢笔。</p></article>
+      <article><div class="ico">测</div><h3 data-i="ft5h">测验</h3><p data-i="ft5p">多种题型，重点考最近 7 天学的字，也会考到该复习的字。</p></article>
       <article><div class="ico">奖</div><h3 data-i="ft6h">成就奖章</h3><p data-i="ft6p">写字、写好、坚持、测试、完成任务都能拿奖章，孩子更愿意练。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="phones" id="iphone">
+  <div class="wrap">
+    <h2 data-i="phH">iPhone 上也一样</h2>
+    <p class="sub" data-i="phP">同样的教材、练习和打印。用手指写，也可以打印出来在纸上写，再用 iPhone 拍照批改。</p>
+    <div class="phone-row">
+      <figure><img class="only-zh" src="img/ph-shelf-zh.jpg" alt="iPhone 截图：选教材" loading="lazy"><img class="only-other" src="img/ph-shelf-en.jpg" alt="iPhone screenshot: choose a book" loading="lazy"><figcaption data-i="ph1">选教材</figcaption></figure>
+      <figure><img class="only-zh" src="img/ph-char-zh.jpg" alt="iPhone 截图：学一个字" loading="lazy"><img class="only-other" src="img/ph-char-en.jpg" alt="iPhone screenshot: learn a character" loading="lazy"><figcaption data-i="ph2">学一个字</figcaption></figure>
+      <figure><img class="only-zh" src="img/ph-mark-zh.jpg" alt="iPhone 截图：写完看错在哪一笔" loading="lazy"><img class="only-other" src="img/ph-mark-en.jpg" alt="iPhone screenshot: see which stroke went wrong" loading="lazy"><figcaption data-i="ph3">写完看错在哪一笔</figcaption></figure>
+      <figure><img class="only-zh" src="img/ph-print-zh.jpg" alt="iPhone 截图：打印一周的字" loading="lazy"><img class="only-other" src="img/ph-print-en.jpg" alt="iPhone screenshot: print a week" loading="lazy"><figcaption data-i="ph4">打印一周的字</figcaption></figure>
     </div>
   </div>
 </section>
@@ -295,8 +351,8 @@ details p{margin:0 0 16px;color:var(--mute)}
 <section class="parents" id="parents">
   <div class="wrap split">
     <div>
-      <h2 data-i="paH">家长省心</h2>
-      <p class="sub" data-i="paSub">不用一直陪在旁边，也能知道孩子练了什么、练得怎么样。</p>
+      <h2 data-i="paH">App 帮忙，<br>家长做主</h2>
+      <p class="sub" data-i="paSub">App 负责排字、出字帖、初步批改和安排复查；你来看一眼，鼓励几句，决定过没过关。</p>
     </div>
     <ul class="checks">
       <li><b data-i="pa1h">布置任务</b><span data-i="pa1p">任意学习页或测试都能布置给孩子，屏幕停在任务上，做完由家长确认。</span></li>
@@ -308,15 +364,32 @@ details p{margin:0 0 16px;color:var(--mute)}
   </div>
 </section>
 
+<section class="next" id="next">
+  <div class="wrap">
+    <p class="tag" data-i="nxTag">即将推出</p>
+    <h2 data-i="nxH">接下来要做的</h2>
+    <p class="sub" data-i="nxP">这些还在准备，App 里现在没有。做好一样，上线一样，计划也可能调整。</p>
+    <div class="grid">
+      <article><div class="ico">钟</div><h3 data-i="nx1h">复查提醒</h3><p data-i="nx1p">有字该复查了，在设备上提醒你。默认关着，由家长打开。</p></article>
+      <article><div class="ico">源</div><h3 data-i="nx2h">汉字的来历</h3><p data-i="nx2p">看一个字从甲骨文、金文、小篆到今天的样子。</p></article>
+      <article><div class="ico">谜</div><h3 data-i="nx3h">更多课外书</h3><p data-i="nx3p">先从字谜开始，做好就能在书架上下载，不用更新 App。</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="wrap narrow">
     <h2 data-i="faqH">常见问题</h2>
+    <details><summary data-i="q8">要收费吗？</summary><p data-i="a8">现在可以免费下载使用，没有广告，也没有应用内购买。</p></details>
+    <details><summary data-i="q9">没有 iPad 或 Apple Pencil 能用吗？</summary><p data-i="a9">能。用 iPhone 打印字帖，孩子在纸上写，再用 iPhone 拍照就行。暂时没有安卓版。</p></details>
+    <details><summary data-i="q10">孩子在海外中文学校，用的不是统编版，能用吗？</summary><p data-i="a10">能。点“自己编一本”，把每一课的生字输入或粘贴进去，就能照着学校的进度练习和打印。内置的字表是简体字。</p></details>
+    <details><summary data-i="q11">没有网络能用吗？</summary><p data-i="a11">能。课本一直在 App 里；课外书下载一次，以后没有网络也能用。</p></details>
     <details><summary data-i="q1">拍照录入认不出纸？</summary><p data-i="a1">把纸放平，光线亮一点、别反光，四个角的黑方块都要拍进去。彩色打印效果更好。</p></details>
     <details><summary data-i="q2">换了设备，记录怎么带过去？</summary><p data-i="a2">两台设备登录同一个 Apple 账号，在“设置”里打开 iCloud 同步，几分钟后会自动同步；也可以点“立即同步”。</p></details>
     <details><summary data-i="q3">换了界面语言，长按翻译还是原来的语言？</summary><p data-i="a3">系统翻译的语言在 App 打开时就定下了。换语言后，从后台把字字练写划掉，再重新打开。</p></details>
     <details><summary data-i="q4">忘了家长密码怎么办？</summary><p data-i="a4">密码只存在本机。请写信给我们；如果记录已同步到 iCloud，也可以重新安装 App 再打开 iCloud 同步取回记录。</p></details>
-    <details><summary data-i="q5">Apple Pencil 写不出字？</summary><p data-i="a5">确认 Apple Pencil 已连接并有电。想用手指写，在写字页左上角打开“手指”开关。</p></details>
-    <details><summary data-i="q6">App 的字表和我的课本有个别不同？</summary><p data-i="a6">不同印次会有少量差别。可以在 App 里点“反馈”告诉我们，或用“自定义课本”自己建一册。</p></details>
+    <details><summary data-i="q5">Apple Pencil 写不出字？</summary><p data-i="a5">确认 Apple Pencil 已连接并有电。想用手指写，在写字页打开“手指”开关。</p></details>
+    <details><summary data-i="q6">App 的字表和我的课本有个别不同？</summary><p data-i="a6">不同印次会有少量差别。可以在 App 里点“反馈”告诉我们，或者点“自己编一本”，按你的课本来。</p></details>
     <details><summary data-i="q7">怎么删除所有数据？</summary><p data-i="a7">在孩子设置里删除孩子和全部记录，或直接删除 App。开过 iCloud 同步的，还可以在 iPad 或 iPhone 的“设置 → Apple 账户 → iCloud → 管理存储空间”里删除字字练写的数据。</p></details>
   </div>
 </section>
@@ -333,7 +406,7 @@ details p{margin:0 0 16px;color:var(--mute)}
 
 <footer class="foot">
   <div class="wrap">
-    <p data-i="cr1">笔顺与字形数据：Make Me a Hanzi（Arphic Public License / GNU LGPL）。字义、组词和例句由字字练写为儿童编写。字表依据公开的小学语文课本生字表整理；字字练写是独立开发的练习工具，与教材出版社没有关联。</p>
+    <p data-i="cr1">笔顺与字形数据：Make Me a Hanzi（Arphic Public License）。字义、组词和例句由字字练写为儿童编写。字表依据公开的小学语文课本生字表整理；字字练写是独立开发的练习工具，与教材出版社没有关联。</p>
     <p class="row"><a id="privacy" href="privacy.html" data-i="privacy">隐私政策</a><a href="versions.html" data-i="versions">版本记录</a><span>© 2026 Hongbo Zhang · 字字练写 ZiziWrite</span></p>
   </div>
 </footer>
@@ -351,30 +424,33 @@ details p{margin:0 0 16px;color:var(--mute)}
 (function () {
   var T = {
     en: {
-      _title: "ZiziWrite · Chinese character handwriting practice for kids on iPad and iPhone",
+      navBooks: "Books", navNext: "Coming soon", soonNote: "Version 1.4.0 is coming soon. Everything shown here is 1.4.0; the App Store currently has 1.3.0.", v14: "New in 1.4.0", bkH: "Your textbook, plus extra books when you want them", bkP: "China’s national primary Chinese textbooks for grades 1–6, new and 2019 editions, are already on the shelf. Download an extra book when you want it, and remove it when you don’t. Everything written is kept.", bkc1: "The shelf: pick up where you left off", bkc2: "Add a series: one tap to download", bk1h: "Classics", bk1p: "Tang poems, poems from Song to Qing, Three Character Classic (selections), Hundred Family Surnames (first 80), Thousand Character Classic", bk2h: "Fun with characters", bk2p: "Things around us, nature, solar terms and festivals, idiom stories, characters that are easy to mix up", bk3h: "More common characters", bk3p: "Common characters beyond the textbooks, in 5 books by topic, such as water and plants, the body, and animals", ftH: "From first look to fully mastered", ft8h: "Brush and fountain pen", ft8p: "The brush shows how each stroke starts, presses and tapers. Or switch to the fountain pen.", phH: "Just as good on iPhone", phP: "The same books, practice and printing. Write with a finger, or print, write on paper and check it with the iPhone camera.", ph1: "Choose a book", ph2: "Learn a character", ph3: "See which stroke went wrong", ph4: "Print a week", nxTag: "Coming soon", nxH: "What we are working on", nxP: "These are still in progress and not in the app yet. Each one ships when it is ready, and plans may change.", nx1h: "Review reminders", nx1p: "A reminder on your device when characters are due for review. Off by default; a parent turns it on.", nx2h: "Where characters come from", nx2p: "See how a character changed from oracle bone, bronze and seal script to today.", nx3h: "More extra books", nx3p: "Starting with character riddles. New books can be downloaded from the shelf without updating the app.", q11: "Does it work without internet?", a11: "Yes. The textbooks are always in the app. Download an extra book once and it works offline too.",
+      pn4: "A photo can’t show stroke order, so paper practice never loses points for it.", q8: "Does it cost anything?", a8: "It is free to download and use right now, with no ads and no in-app purchases.", q9: "Do I need an iPad or Apple Pencil?", a9: "No. Print from an iPhone, let your child write on paper, and take the photo with the iPhone. There is no Android version yet.", q10: "My child’s Chinese school uses a different textbook. Will it work?", a10: "Yes. Tap “Make your own”, then type or paste the characters for each lesson. You can practice and print them at your school’s pace. The built-in lists use simplified characters.",
+      _title: "ZiziWrite · Chinese character handwriting practice on iPad and iPhone",
       brand: "ZiziWrite", navPaper: "Paper practice", navFeatures: "Features", navParents: "Parents", navFaq: "FAQ", navContact: "Contact",
       eyebrow: "iPad · iPhone · Follows China's primary-school textbooks",
-      h1: "Learn to write Chinese, one stroke at a time",
-      lead: "Learn new characters in textbook order, review them on a forgetting-curve schedule, and get an automatic score for every character. Now characters written on paper are recorded too, from a single photo.",
-      ctaStore: "Download on the App Store", ctaPaper: "See paper practice →",
-      f1: "iPadOS / iOS 17 or later", f2: "No ads · No account", f3: "No personal data collected", f4: "7 interface languages",
-      scoreTxt: "Great writing!",
-      pTag: "New in 1.1", pH: "Write on paper, scored by a photo",
-      pSub: "Your child keeps writing with a pencil on paper; you take one photo. Every box is recognized, scored and added to the review schedule. No scanner, no typing.",
-      s1h: "Print a worksheet", s1p: "Tap “Print worksheet” on any practice page. A4 or Letter, 8 boxes per row.",
-      s2h: "Take one photo", s2p: "Scan the QR code on the sheet with the iPad or iPhone Camera to jump straight in, or tap “Scan Paper Practice” in the app. Keep the four black corner squares in view.",
-      s3h: "Every box is scored", s3p: "The app knows whose sheet and which page it is, scores each box, skips empty ones, and lets you adjust results in bulk.",
-      pn1: "Results count toward Today's Review, assigned tasks, progress and achievements, just like writing in the app.",
+      h1: "Print the lesson, write on paper, check it with a photo",
+      lead: "Your child writes with a pencil on paper. You take one photo, and every box is checked, recorded and scheduled for review. Prefer a screen? Write there and see exactly which stroke went wrong.",
+      ctaStore: "Download on the App Store", ctaPaper: "See how it works →",
+      f1: "iPadOS / iOS 17 or later", f2: "Free right now · No ads · No account", f3: "Records stay on your device and your iCloud", f4: "7 interface languages",
+      
+      pTag: "Three steps", pH: "Write on paper, check it with a photo",
+      pSub: "The same paper and pencil your child already uses. No scanner, no typing. The score is a guide; you decide what passes.",
+      s1h: "Print a worksheet", s1p: "Pick a textbook and tap “Paper Practice”: today’s characters, a whole week, or your own choice. You check the list before printing. A4, Letter or PDF.",
+      s2h: "Take one photo", s2p: "Scan the QR code on the sheet with the iPad or iPhone Camera, or tap “Photo check” in Paper Practice. Sideways or upside down is fine; just keep the four black corner squares in view.",
+      s3h: "Every box is checked", s3p: "The app knows whose sheet and which page it is. Wrong characters and missing strokes are marked “Keep practicing”, and empty boxes are skipped. You can change any result.",
+      pn1: "Paper work counts just like writing in the app: toward reviews, assigned tasks and achievements.",
       pn2: "Scan the same sheet twice and the app asks whether to replace, skip or keep both.",
       pn3: "Each worksheet carries an ID code, so sheets from several children never get mixed up.",
-      ftH: "Ten minutes a day that really sticks",
-      ft1h: "Learn by Book", ft1p: "Character lists for grades 1–6 of the national textbooks. A few new characters a day, in textbook order, or build your own custom book.",
-      ft2h: "Today's Review", ft2p: "Characters come back when they are due, the weakest ones first, on a forgetting-curve schedule.",
+      ft1h: "Learn by Book", ft1p: "Characters from the national primary Chinese textbooks used in mainland China, grades 1–6, in both the new and 2019 editions. Pick a book, then learn, review and quiz inside it.",
+      ft2h: "Review ladder", ft2p: "Mastered characters are written from memory after 1, 3, 7, 14 and 30 days. Pass them all and they become Fully mastered. Missed one? It comes back the next day.",
       ft3h: "Stroke order and sound", ft3p: "Animated stroke order, pinyin audio, meanings, words and example sentences for every character.",
-      ft4h: "Trace, copy, write from memory", ft4p: "Write with Apple Pencil. Strokes and stroke order are checked automatically, with a score and tips.",
+      
+      mkH: "Write on screen. See which stroke went wrong.", mkP: "Write on iPad or iPhone and get a score right away. Strokes that are backwards, off or missing are marked on your own writing, so there is no guessing.", mkP2: "Trace, copy or write from memory. Apple Pencil is recommended on iPad; on iPhone, write with a finger.",
+      ft7h: "Build your own book", ft7p: "Different textbook at Chinese school? Paste in the characters for each lesson. Repeats are removed, and you can practice or print right away.",
       ft5h: "Quiz", ft5p: "Several question types, focused on characters learned in the last 7 days, plus characters due for review.",
       ft6h: "Achievements", ft6p: "Badges for writing, writing well, keeping it up, quizzes and finished tasks keep children motivated.",
-      paH: "Peace of mind for parents", paSub: "You don't need to sit beside your child to know what they practised and how it went.",
+      paH: "The app helps, you decide", paSub: "The app picks the characters, makes the worksheets, does a first check and plans reviews. You take a look, cheer your child on, and decide what passes.",
       pa1h: "Assign tasks", pa1p: "Assign any practice page or quiz. The screen stays on the task until a parent confirms it is done.",
       pa2h: "Records", pa2p: "Browse by day, by week, by quiz and by task. Every character your child wrote is kept.",
       pa3h: "Parent passcode (optional)", pa3p: "With a 4-digit passcode, Settings, ending practice early and confirming tasks all need the passcode.",
@@ -385,38 +461,50 @@ details p{margin:0 0 16px;color:var(--mute)}
       q2: "How do I move records to a new device?", a2: "Sign in to the same Apple Account on both devices and turn on iCloud sync in Settings. Records sync within a few minutes, or tap “Sync now”.",
       q3: "I changed the language but translations are still in the old one", a3: "The system translation language is set when the app opens. After changing the language, swipe ZiziWrite away from the app switcher and open it again.",
       q4: "I forgot the parent passcode", a4: "The passcode is stored only on this device. Email us; if records are synced to iCloud, you can also reinstall the app and turn iCloud sync back on to restore them.",
-      q5: "Apple Pencil doesn't write", a5: "Check that Apple Pencil is connected and charged. To write with a finger, turn on the “Finger” switch at the top left of the writing page.",
-      q6: "The character list differs slightly from my textbook", a6: "Different printings vary a little. Tell us with “Feedback” in the app, or make your own with “Custom book”.",
+      q5: "Apple Pencil doesn't write", a5: "Check that Apple Pencil is connected and charged. To write with a finger, turn on the “Finger” switch on the writing page.",
+      q6: "The character list differs slightly from my textbook", a6: "Different printings vary a little. Tell us with “Feedback” in the app, or tap “Make your own” to match your book.",
       q7: "How do I delete all data?", a7: "Delete the child and all records in the child's settings, or delete the app. If you used iCloud sync, you can also remove ZiziWrite's data in Settings → Apple Account → iCloud → Manage Storage.",
       ctH: "Contact us", ctP: "Found a wrong character, pronunciation or stroke order, or have a suggestion? Email us; we usually reply within 3 working days.",
-      cr1: "Stroke and glyph data: Make Me a Hanzi (Arphic Public License / GNU LGPL). Meanings, words and example sentences are written for children by ZiziWrite. Character lists are compiled from published primary-school textbook lists; ZiziWrite is an independent practice tool with no connection to any textbook publisher.",
+      cr1: "Stroke and glyph data: Make Me a Hanzi (Arphic Public License). Meanings, words and example sentences are written for children by ZiziWrite. Character lists are compiled from published primary-school textbook lists; ZiziWrite is an independent practice tool with no connection to any textbook publisher.",
       privacy: "Privacy Policy", versions: "Release notes"
     },
     es: {
-      _title: "ZiziWrite · Práctica de escritura de caracteres chinos para niños en iPad y iPhone",
+      navBooks: "Libros", navNext: "Próximamente", soonNote: "La versión 1.4.0 llegará pronto. Todo lo que ves aquí es de la 1.4.0; en el App Store está ahora la 1.3.0.", v14: "Nuevo en 1.4.0", bkH: "Tu libro de texto, y más libros cuando quieras", bkP: "Los libros de chino de primaria de China, de 1.º a 6.º, en la edición nueva y la de 2019, ya están en la estantería. Descarga un libro extra cuando lo quieras y quítalo cuando no. Todo lo escrito se conserva.", bkc1: "La estantería: sigue donde lo dejaste", bkc2: "Añadir serie: se descarga con un toque", bk1h: "Clásicos", bk1p: "Poemas Tang, poemas de Song a Qing, Clásico de los tres caracteres (selección), Cien apellidos (los 80 primeros), Clásico de los mil caracteres", bk2h: "Caracteres divertidos", bk2p: "Cosas que nos rodean, naturaleza, términos solares y fiestas, historias de modismos, caracteres fáciles de confundir", bk3h: "Más caracteres comunes", bk3p: "Caracteres comunes que no salen en los libros de texto, en 5 libros por temas: agua y plantas, el cuerpo, animales…", ftH: "Del primer vistazo al dominio total", ft8h: "Pincel y pluma", ft8p: "El pincel muestra cómo empieza, presiona y termina cada trazo. También puedes cambiar a la pluma.", phH: "Igual de bien en el iPhone", phP: "Los mismos libros, prácticas e impresión. Escribe con el dedo, o imprime, escribe en papel y revísalo con la cámara del iPhone.", ph1: "Elige un libro", ph2: "Aprende un carácter", ph3: "Mira qué trazo falló", ph4: "Imprime una semana", nxTag: "Próximamente", nxH: "En qué estamos trabajando", nxP: "Todavía está en preparación y no está en la app. Cada novedad saldrá cuando esté lista, y los planes pueden cambiar.", nx1h: "Recordatorios de repaso", nx1p: "Un aviso en tu dispositivo cuando haya caracteres por repasar. Desactivado de inicio; lo activa un adulto.", nx2h: "El origen de los caracteres", nx2p: "Mira cómo cambió un carácter desde los huesos oraculares, el bronce y el sello hasta hoy.", nx3h: "Más libros extra", nx3p: "Empezamos con adivinanzas de caracteres. Se descargan desde la estantería, sin actualizar la app.", q11: "¿Funciona sin internet?", a11: "Sí. Los libros de texto están siempre en la app. Descarga un libro extra una vez y también funciona sin conexión.",
+      a10: "Sí. Toca «Crea el tuyo» y escribe o pega los caracteres de cada lección para practicar e imprimir al ritmo de la escuela. Las listas incluidas usan caracteres simplificados.",
+      q10: "La escuela de chino de mi hijo usa otro libro. ¿Me sirve?",
+      a9: "No. Imprime desde un iPhone, deja que tu hijo escriba en papel y haz la foto con el iPhone. Todavía no hay versión para Android.",
+      q9: "¿Necesito un iPad o un Apple Pencil?",
+      a8: "Por ahora se puede descargar y usar gratis, sin anuncios ni compras dentro de la app.",
+      q8: "¿Cuesta algo?",
+      ft7p: "¿Tu escuela de chino usa otro libro? Pega los caracteres de cada lección. Los repetidos se quitan solos y ya puedes practicar o imprimir.",
+      ft7h: "Crea tu propio libro",
+      mkP2: "Calca, copia o escribe de memoria. En el iPad recomendamos el Apple Pencil; en el iPhone se escribe con el dedo.",
+      mkP: "La puntuación aparece al terminar. Los trazos al revés, desviados o que faltan se marcan sobre lo que has escrito, sin tener que adivinar.",
+      mkH: "Escribe en pantalla y ve qué trazo falló",
+      pn4: "En una foto no se ve el orden de los trazos, así que en papel nunca resta puntos.",
+      _title: "ZiziWrite · Práctica de escritura de caracteres chinos en iPad y iPhone",
       brand: "ZiziWrite", navPaper: "Práctica en papel", navFeatures: "Funciones", navParents: "Padres", navFaq: "Preguntas", navContact: "Contacto",
       eyebrow: "iPad · iPhone · Sigue los libros de primaria de China",
-      h1: "Aprende a escribir chino, trazo a trazo",
-      lead: "Aprende caracteres nuevos en el orden del libro, repásalos según la curva del olvido y recibe una puntuación automática por cada carácter. Ahora lo escrito en papel también se registra con una sola foto.",
-      ctaStore: "Descargar en el App Store", ctaPaper: "Ver la práctica en papel →",
-      f1: "iPadOS / iOS 17 o posterior", f2: "Sin anuncios · Sin cuenta", f3: "No recoge datos personales", f4: "7 idiomas",
-      scoreTxt: "¡Muy bien escrito!",
-      pTag: "Nuevo en 1.1", pH: "Escribe en papel, puntúa con una foto",
-      pSub: "Tu hijo sigue escribiendo con lápiz en papel y tú tomas una sola foto. Cada casilla se reconoce, se puntúa y se suma al repaso. Sin escáner y sin teclear nada.",
-      s1h: "Imprime una hoja", s1p: "Toca «Imprimir hoja» en cualquier página de práctica. A4 o Carta, 8 casillas por fila.",
-      s2h: "Toma una foto", s2p: "Escanea el código QR de la hoja con la Cámara del iPad o iPhone para entrar directo, o toca «Escanear práctica en papel» en la app. Que se vean los cuatro cuadrados negros de las esquinas.",
-      s3h: "Cada casilla se puntúa", s3p: "La app sabe de quién es la hoja y qué página es, puntúa cada casilla, omite las vacías y te deja ajustar resultados por lotes.",
-      pn1: "Los resultados cuentan para el Repaso de hoy, las tareas, el progreso y los logros, igual que en la app.",
+      h1: "Imprime la lección, escribe en papel y corrige con una foto",
+      lead: "Tu hijo escribe con lápiz en papel. Tú haces una foto y cada casilla se corrige, se guarda y se programa para el repaso. ¿Prefieres la pantalla? Escribe ahí y verás qué trazo falló.",
+      ctaStore: "Descargar en el App Store", ctaPaper: "Ver cómo funciona →",
+      f1: "iPadOS / iOS 17 o posterior", f2: "Gratis por ahora · Sin anuncios · Sin cuenta", f3: "Los registros se quedan en tu dispositivo y tu iCloud", f4: "7 idiomas",
+      
+      pTag: "Tres pasos", pH: "Escribe en papel, corrige con una foto",
+      pSub: "El papel y el lápiz de siempre. Sin escáner y sin teclear nada. La puntuación es orientativa: tú decides qué está superado.",
+      s1h: "Imprime una hoja", s1p: "Elige un libro y toca «En papel»: los caracteres de hoy, los de toda la semana o los que tú elijas. Revisas la lista antes de imprimir. A4, Carta o PDF.",
+      s2h: "Toma una foto", s2p: "Escanea el código QR de la hoja con la cámara del iPad o iPhone, o toca «Corregir foto» en «En papel». Da igual si la hoja está de lado o al revés; solo deben verse los cuatro cuadrados negros de las esquinas.",
+      s3h: "Cada casilla se corrige", s3p: "La app sabe de quién es la hoja y qué página es. Los caracteres equivocados o con trazos de menos se marcan «Sigue practicando» y las casillas vacías se omiten. Puedes cambiar cualquier resultado.",
+      pn1: "Lo escrito en papel cuenta igual que en la app: para los repasos, las tareas y los logros.",
       pn2: "Si escaneas la misma hoja dos veces, la app pregunta si reemplazar, omitir o conservar ambas.",
       pn3: "Cada hoja lleva un código, así que las hojas de varios niños nunca se confunden.",
-      ftH: "Diez minutos al día que se quedan",
-      ft1h: "Aprender con el libro", ft1p: "Listas de caracteres de 1.º a 6.º de los libros nacionales. Unos caracteres nuevos al día en el orden del libro, o crea un libro personalizado.",
-      ft2h: "Repaso de hoy", ft2p: "Los caracteres vuelven cuando toca, primero los más flojos, según la curva del olvido.",
+      ft1h: "Aprender con el libro", ft1p: "Los caracteres de los libros nacionales de chino de primaria, de 1.º a 6.º, en la edición nueva y la de 2019. Elige un libro y aprende, repasa y haz pruebas dentro de él.",
+      ft2h: "Escalera de repaso", ft2p: "Los caracteres dominados se escriben de memoria a los 1, 3, 7, 14 y 30 días. Si los superas todos, llegan a «Dominio total». Si fallas uno, vuelve al día siguiente.",
       ft3h: "Orden de trazos y sonido", ft3p: "Animación del orden de trazos, audio en pinyin, significados, palabras y frases de ejemplo para cada carácter.",
-      ft4h: "Calcar, copiar, escribir de memoria", ft4p: "Escribe con el Apple Pencil. Los trazos y su orden se revisan solos, con puntuación y consejos.",
+      
       ft5h: "Prueba", ft5p: "Varios tipos de pregunta, centrados en lo aprendido en los últimos 7 días y en lo que toca repasar.",
       ft6h: "Logros", ft6p: "Medallas por escribir, hacerlo bien, la constancia, las pruebas y las tareas terminadas.",
-      paH: "Tranquilidad para los padres", paSub: "No hace falta estar al lado para saber qué ha practicado tu hijo y cómo le ha ido.",
+      paH: "La app ayuda, tú decides", paSub: "La app elige los caracteres, prepara las hojas, hace la primera corrección y planifica los repasos. Tú echas un vistazo, animas y decides qué está superado.",
       pa1h: "Asignar tareas", pa1p: "Asigna cualquier página o prueba. La pantalla se queda en la tarea hasta que un adulto la confirme.",
       pa2h: "Registro", pa2p: "Por día, por semana, por prueba y por tarea. Se guarda cada carácter que escribió.",
       pa3h: "Código parental (opcional)", pa3p: "Con un código de 4 cifras, Ajustes, terminar antes y confirmar tareas piden el código.",
@@ -427,38 +515,50 @@ details p{margin:0 0 16px;color:var(--mute)}
       q2: "¿Cómo paso los registros a otro dispositivo?", a2: "Inicia sesión con la misma cuenta de Apple en ambos dispositivos y activa la sincronización con iCloud en Ajustes. Se sincroniza en unos minutos, o toca «Sincronizar ahora».",
       q3: "Cambié el idioma pero la traducción sigue en el anterior", a3: "El idioma de la traducción del sistema se fija al abrir la app. Tras cambiarlo, cierra ZiziWrite desde el selector de apps y vuelve a abrirla.",
       q4: "Olvidé el código parental", a4: "El código solo se guarda en este dispositivo. Escríbenos; si los registros están en iCloud, también puedes reinstalar la app y volver a activar la sincronización.",
-      q5: "El Apple Pencil no escribe", a5: "Comprueba que el Apple Pencil esté conectado y cargado. Para escribir con el dedo, activa «Dedo» arriba a la izquierda de la página de escritura.",
-      q6: "La lista de caracteres difiere un poco de mi libro", a6: "Hay pequeñas diferencias entre ediciones. Avísanos con «Comentarios» en la app o crea un «Libro personalizado».",
+      q5: "El Apple Pencil no escribe", a5: "Comprueba que el Apple Pencil esté conectado y cargado. Para escribir con el dedo, activa «Dedo» en la página de escritura.",
+      q6: "La lista de caracteres difiere un poco de mi libro", a6: "Hay pequeñas diferencias entre ediciones. Avísanos con «Comentarios» en la app o toca «Crea el tuyo» para seguir tu libro.",
       q7: "¿Cómo borro todos los datos?", a7: "Elimina al niño y sus registros en sus ajustes, o borra la app. Si usaste iCloud, también puedes borrar los datos de ZiziWrite en Ajustes → Cuenta de Apple → iCloud → Gestionar almacenamiento.",
       ctH: "Contacto", ctP: "¿Un carácter, pronunciación u orden de trazos incorrecto, o alguna sugerencia? Escríbenos; solemos responder en 3 días laborables.",
-      cr1: "Datos de trazos y glifos: Make Me a Hanzi (Arphic Public License / GNU LGPL). Los significados, palabras y ejemplos los escribe ZiziWrite para niños. Las listas de caracteres se basan en las listas publicadas de los libros de primaria; ZiziWrite es una herramienta independiente sin relación con ninguna editorial.",
+      cr1: "Datos de trazos y glifos: Make Me a Hanzi (Arphic Public License). Los significados, palabras y ejemplos los escribe ZiziWrite para niños. Las listas de caracteres se basan en las listas publicadas de los libros de primaria; ZiziWrite es una herramienta independiente sin relación con ninguna editorial.",
       privacy: "Política de privacidad", versions: "Notas de versión"
     },
     fr: {
-      _title: "ZiziWrite · Écriture des caractères chinois pour enfants sur iPad et iPhone",
+      navBooks: "Livres", navNext: "Bientôt", soonNote: "La version 1.4.0 arrive bientôt. Tout ce qui est montré ici vient de la 1.4.0 ; l’App Store propose actuellement la 1.3.0.", v14: "Nouveau dans la 1.4.0", bkH: "Votre manuel, et d’autres livres quand vous voulez", bkP: "Les manuels chinois de l’école primaire en Chine, de la 1re à la 6e année, éditions nouvelle et 2019, sont déjà sur l’étagère. Téléchargez un livre en plus quand vous voulez, retirez-le ensuite. Tout ce qui a été écrit est conservé.", bkc1: "L’étagère : reprenez où vous en étiez", bkc2: "Ajouter une série : un geste pour télécharger", bk1h: "Classiques", bk1p: "Poèmes Tang, poèmes des Song aux Qing, Classique des trois caractères (extraits), Cent noms de famille (les 80 premiers), Texte des mille caractères", bk2h: "S’amuser avec les caractères", bk2p: "Les choses autour de nous, la nature, périodes solaires et fêtes, histoires d’idiomes, caractères faciles à confondre", bk3h: "Plus de caractères courants", bk3p: "Des caractères courants absents des manuels, en 5 livres par thème : eau et plantes, corps, animaux…", ftH: "De la découverte à la maîtrise totale", ft8h: "Pinceau et stylo plume", ft8p: "Le pinceau montre l’attaque, l’appui et la pointe de chaque trait. On peut aussi passer au stylo plume.", phH: "Tout aussi bien sur iPhone", phP: "Les mêmes livres, exercices et impressions. Écrivez au doigt, ou imprimez, écrivez sur papier et vérifiez avec l’appareil photo de l’iPhone.", ph1: "Choisir un livre", ph2: "Apprendre un caractère", ph3: "Voir quel trait est faux", ph4: "Imprimer une semaine", nxTag: "Bientôt", nxH: "Ce que nous préparons", nxP: "Tout cela est en préparation et n’est pas encore dans l’app. Chaque nouveauté sortira une fois prête, et les plans peuvent changer.", nx1h: "Rappels de révision", nx1p: "Un rappel sur votre appareil quand des caractères sont à réviser. Désactivé au départ ; c’est un parent qui l’active.", nx2h: "L’origine des caractères", nx2p: "Voyez comment un caractère a changé, des os oraculaires au bronze, au sceau, puis à aujourd’hui.", nx3h: "Encore plus de livres", nx3p: "Pour commencer, des devinettes de caractères. À télécharger depuis l’étagère, sans mettre à jour l’app.", q11: "L’app marche-t-elle sans internet ?", a11: "Oui. Les manuels sont toujours dans l’app. Un livre en plus se télécharge une fois, puis marche aussi hors ligne.",
+      a10: "Oui. Touchez « Créer un livre », puis saisissez ou collez les caractères de chaque leçon pour vous entraîner et imprimer au rythme de l'école. Les listes fournies sont en caractères simplifiés.",
+      q10: "L'école de chinois utilise un autre manuel. Est-ce possible ?",
+      a9: "Non. Imprimez depuis un iPhone, laissez votre enfant écrire sur papier, puis prenez la photo avec l'iPhone. Il n'y a pas encore de version Android.",
+      q9: "Faut-il un iPad ou un Apple Pencil ?",
+      a8: "Pour le moment, l'app est gratuite, sans publicité ni achat intégré.",
+      q8: "Est-ce payant ?",
+      ft7p: "Un autre manuel à l'école de chinois ? Collez les caractères de chaque leçon. Les doublons sont retirés, et vous pouvez aussitôt vous entraîner ou imprimer.",
+      ft7h: "Créez votre propre manuel",
+      mkP2: "Tracez, copiez ou écrivez de mémoire. L'Apple Pencil est conseillé sur iPad ; sur iPhone, on écrit au doigt.",
+      mkP: "La note s'affiche aussitôt. Les traits à l'envers, décalés ou manquants sont indiqués sur votre propre écriture, sans avoir à deviner.",
+      mkH: "Écrivez à l'écran, voyez le trait à revoir",
+      pn4: "Une photo ne montre pas l'ordre des traits : sur papier, il ne fait jamais perdre de points.",
+      _title: "ZiziWrite · Écriture des caractères chinois sur iPad et iPhone",
       brand: "ZiziWrite", navPaper: "Sur papier", navFeatures: "Fonctions", navParents: "Parents", navFaq: "FAQ", navContact: "Contact",
       eyebrow: "iPad · iPhone · Suit les manuels du primaire en Chine",
-      h1: "Apprendre à écrire le chinois, trait après trait",
-      lead: "Découvrez de nouveaux caractères dans l'ordre du manuel, révisez-les selon la courbe de l'oubli et obtenez une note automatique pour chaque caractère. Désormais, l'écriture sur papier est aussi enregistrée en une seule photo.",
-      ctaStore: "Télécharger sur l'App Store", ctaPaper: "Voir les exercices sur papier →",
-      f1: "iPadOS / iOS 17 ou ultérieur", f2: "Sans pub · Sans compte", f3: "Aucune donnée personnelle collectée", f4: "7 langues",
-      scoreTxt: "Très bien écrit !",
-      pTag: "Nouveau dans la 1.1", pH: "Écrire sur papier, noter avec une photo",
-      pSub: "Votre enfant écrit toujours au crayon sur papier ; vous prenez une seule photo. Chaque case est reconnue, notée et ajoutée aux révisions. Ni scanner, ni saisie.",
-      s1h: "Imprimer une fiche", s1p: "Touchez « Imprimer la fiche » sur n'importe quelle page d'exercice. A4 ou Letter, 8 cases par ligne.",
-      s2h: "Prendre une photo", s2p: "Scannez le code QR de la fiche avec l'appareil photo de l'iPad ou de l'iPhone pour y aller directement, ou touchez « Scanner l'exercice papier » dans l'app. Gardez les quatre carrés noirs des coins dans le cadre.",
-      s3h: "Chaque case est notée", s3p: "L'app reconnaît l'enfant et la page, note chaque case, ignore les cases vides et permet d'ajuster les résultats en lot.",
-      pn1: "Les résultats comptent pour la Révision du jour, les tâches, la progression et les succès, comme dans l'app.",
+      h1: "Imprimez la leçon, écrivez sur papier, corrigez avec une photo",
+      lead: "Votre enfant écrit au crayon sur papier. Vous prenez une photo : chaque case est corrigée, enregistrée et planifiée pour la révision. Vous préférez l'écran ? Écrivez-y et voyez quel trait est à revoir.",
+      ctaStore: "Télécharger sur l'App Store", ctaPaper: "Voir comment ça marche →",
+      f1: "iPadOS / iOS 17 ou ultérieur", f2: "Gratuit pour le moment · Sans pub · Sans compte", f3: "Vos données restent sur votre appareil et votre iCloud", f4: "7 langues",
+      
+      pTag: "Trois étapes", pH: "Écrire sur papier, corriger avec une photo",
+      pSub: "Toujours le papier et le crayon. Ni scanner, ni saisie. La note est indicative : c'est vous qui décidez de ce qui est réussi.",
+      s1h: "Imprimer une fiche", s1p: "Choisissez un manuel et touchez « Sur papier » : les caractères du jour, de la semaine ou ceux de votre choix. Vous vérifiez la liste avant d'imprimer. A4, Letter ou PDF.",
+      s2h: "Prendre une photo", s2p: "Scannez le code QR de la fiche avec l'appareil photo de l'iPad ou de l'iPhone, ou touchez « Corriger » dans « Sur papier ». La feuille peut être de côté ou à l'envers ; gardez seulement les quatre carrés noirs des coins dans le cadre.",
+      s3h: "Chaque case est corrigée", s3p: "L'app reconnaît l'enfant et la page. Un caractère faux ou un trait manquant est marqué « Encore un effort », et les cases vides sont ignorées. Vous pouvez changer chaque résultat.",
+      pn1: "Le travail sur papier compte comme dans l'app : pour les révisions, les tâches et les succès.",
       pn2: "Si la même fiche est scannée deux fois, l'app demande s'il faut remplacer, ignorer ou garder les deux.",
       pn3: "Chaque fiche porte un code : les fiches de plusieurs enfants ne se mélangent jamais.",
-      ftH: "Dix minutes par jour qui restent",
-      ft1h: "Suivre le manuel", ft1p: "Listes de caractères du CP au CM2 et 6e des manuels nationaux. Quelques nouveaux caractères par jour, dans l'ordre, ou votre propre livre personnalisé.",
-      ft2h: "Révision du jour", ft2p: "Les caractères reviennent au bon moment, les plus fragiles d'abord, selon la courbe de l'oubli.",
+      ft1h: "Suivre le manuel", ft1p: "Les caractères des manuels nationaux de chinois du primaire, de la 1re à la 6e année, éditions nouvelle et 2019. Choisissez un manuel : apprentissage, révision et quiz s'y trouvent.",
+      ft2h: "Escalier de révision", ft2p: "Les caractères maîtrisés sont réécrits de mémoire après 1, 3, 7, 14 et 30 jours. Tous réussis, ils passent en « Maîtrise totale ». Un oubli ? Le caractère revient le lendemain.",
       ft3h: "Ordre des traits et prononciation", ft3p: "Animation de l'ordre des traits, audio en pinyin, sens, mots et phrases d'exemple pour chaque caractère.",
-      ft4h: "Tracer, copier, écrire de mémoire", ft4p: "Écriture à l'Apple Pencil. Traits et ordre vérifiés automatiquement, avec une note et des conseils.",
+      
       ft5h: "Quiz", ft5p: "Plusieurs types de questions, surtout sur les caractères des 7 derniers jours, plus ceux à réviser.",
       ft6h: "Succès", ft6p: "Des badges pour l'écriture, la réussite, la régularité, les quiz et les tâches terminées.",
-      paH: "L'esprit tranquille pour les parents", paSub: "Pas besoin de rester à côté pour savoir ce que votre enfant a travaillé et comment.",
+      paH: "L'app aide, vous décidez", paSub: "L'app choisit les caractères, prépare les fiches, fait une première correction et planifie les révisions. Vous jetez un œil, encouragez et décidez de ce qui est réussi.",
       pa1h: "Attribuer des tâches", pa1p: "Attribuez une page ou un quiz. L'écran reste sur la tâche jusqu'à la validation du parent.",
       pa2h: "Historique", pa2p: "Par jour, par semaine, par quiz et par tâche. Chaque caractère écrit est conservé.",
       pa3h: "Code parent (facultatif)", pa3p: "Avec un code à 4 chiffres, les Réglages, l'arrêt anticipé et la validation des tâches le demandent.",
@@ -469,38 +569,50 @@ details p{margin:0 0 16px;color:var(--mute)}
       q2: "Comment transférer l'historique sur un nouvel appareil ?", a2: "Connectez-vous au même compte Apple sur les deux appareils et activez la synchronisation iCloud dans Réglages. Tout se met à jour en quelques minutes, ou touchez « Synchroniser ».",
       q3: "J'ai changé de langue mais la traduction reste dans l'ancienne", a3: "La langue de traduction du système est fixée à l'ouverture de l'app. Après le changement, fermez ZiziWrite depuis le sélecteur d'apps puis rouvrez-la.",
       q4: "J'ai oublié le code parent", a4: "Le code est enregistré seulement sur cet appareil. Écrivez-nous ; si l'historique est dans iCloud, vous pouvez aussi réinstaller l'app et réactiver la synchronisation.",
-      q5: "L'Apple Pencil n'écrit pas", a5: "Vérifiez qu'il est connecté et chargé. Pour écrire au doigt, activez « Doigt » en haut à gauche de la page d'écriture.",
-      q6: "La liste diffère un peu de mon manuel", a6: "Les éditions varient légèrement. Signalez-le avec « Avis » dans l'app, ou créez un « Livre personnalisé ».",
+      q5: "L'Apple Pencil n'écrit pas", a5: "Vérifiez qu'il est connecté et chargé. Pour écrire au doigt, activez « Doigt » sur la page d'écriture.",
+      q6: "La liste diffère un peu de mon manuel", a6: "Les éditions varient légèrement. Signalez-le avec « Avis » dans l'app, ou touchez « Créer un livre » pour suivre votre manuel.",
       q7: "Comment supprimer toutes les données ?", a7: "Supprimez l'enfant et son historique dans ses réglages, ou supprimez l'app. Si vous utilisiez iCloud, supprimez aussi les données de ZiziWrite dans Réglages → Compte Apple → iCloud → Gérer le stockage.",
       ctH: "Nous contacter", ctP: "Un caractère, une prononciation ou un ordre de traits erroné, ou une suggestion ? Écrivez-nous ; nous répondons en général sous 3 jours ouvrés.",
-      cr1: "Données des traits et glyphes : Make Me a Hanzi (Arphic Public License / GNU LGPL). Les sens, mots et exemples sont rédigés pour les enfants par ZiziWrite. Les listes suivent les listes publiées des manuels du primaire ; ZiziWrite est un outil indépendant, sans lien avec un éditeur.",
+      cr1: "Données des traits et glyphes : Make Me a Hanzi (Arphic Public License). Les sens, mots et exemples sont rédigés pour les enfants par ZiziWrite. Les listes suivent les listes publiées des manuels du primaire ; ZiziWrite est un outil indépendant, sans lien avec un éditeur.",
       privacy: "Politique de confidentialité", versions: "Notes de version"
     },
     vi: {
-      _title: "ZiziWrite · Luyện viết chữ Hán cho trẻ trên iPad và iPhone",
+      navBooks: "Sách", navNext: "Sắp ra mắt", soonNote: "Phiên bản 1.4.0 sắp ra mắt. Mọi nội dung và ảnh ở đây là của 1.4.0; App Store hiện có bản 1.3.0.", v14: "Mới trong 1.4.0", bkH: "Sách giáo khoa, muốn học thêm thì tải thêm sách", bkP: "Sách Ngữ văn tiểu học của Trung Quốc từ lớp 1 đến lớp 6, bản mới và bản 2019, đã có sẵn trên kệ. Muốn học cuốn nào thêm thì tải cuốn đó, không cần nữa thì bỏ ra. Những chữ đã viết vẫn được giữ.", bkc1: "Kệ sách: học tiếp từ chỗ lần trước", bkc2: "Thêm bộ sách: chạm một lần là tải", bk1h: "Văn cổ", bk1p: "Thơ Đường, thơ từ Tống đến Thanh, Tam tự kinh (trích), Bách gia tính (80 họ đầu), Thiên tự văn", bk2h: "Học chữ thật vui", bk2p: "Đồ vật quanh ta, thiên nhiên, tiết khí và lễ hội, truyện thành ngữ, chữ dễ viết nhầm", bk3h: "Thêm chữ thường dùng", bk3p: "Chữ thường dùng ngoài sách giáo khoa, chia thành 5 cuốn theo chủ đề: nước và cây cối, cơ thể, động vật…", ftH: "Từ làm quen đến thuộc hẳn", ft8h: "Bút lông và bút máy", ft8p: "Bút lông cho thấy rõ lúc đặt bút, nhấn bút và nét nhọn. Cũng có thể đổi sang bút máy.", phH: "Dùng trên iPhone cũng tốt", phP: "Vẫn những cuốn sách, bài luyện và bản in đó. Viết bằng ngón tay, hoặc in ra viết trên giấy rồi chụp bằng iPhone để chấm.", ph1: "Chọn sách", ph2: "Học một chữ", ph3: "Xem nét nào sai", ph4: "In chữ cho một tuần", nxTag: "Sắp ra mắt", nxH: "Những gì đang làm", nxP: "Các phần này còn đang chuẩn bị, chưa có trong app. Xong phần nào ra mắt phần đó, và kế hoạch có thể thay đổi.", nx1h: "Nhắc ôn lại", nx1p: "Nhắc bạn trên thiết bị khi có chữ cần ôn. Mặc định tắt, do phụ huynh bật.", nx2h: "Nguồn gốc chữ Hán", nx2p: "Xem một chữ thay đổi thế nào từ giáp cốt văn, kim văn, tiểu triện đến ngày nay.", nx3h: "Thêm nhiều sách", nx3p: "Bắt đầu với câu đố chữ. Tải ngay trên kệ sách, không cần cập nhật app.", q11: "Không có mạng có dùng được không?", a11: "Được. Sách giáo khoa luôn có sẵn trong app. Sách tải thêm chỉ cần tải một lần, sau đó không có mạng vẫn dùng được.",
+      a10: "Được. Chạm “Tự soạn”, rồi gõ hoặc dán chữ của từng bài để luyện và in theo tiến độ của trường. Danh sách có sẵn dùng chữ giản thể.",
+      q10: "Trường tiếng Trung của con tôi dùng sách khác, có dùng được không?",
+      a9: "Không. In từ iPhone, để bé viết trên giấy rồi chụp ảnh bằng iPhone. Hiện chưa có bản Android.",
+      q9: "Có cần iPad hay Apple Pencil không?",
+      a8: "Hiện tại tải về và dùng miễn phí, không quảng cáo, không mua trong ứng dụng.",
+      q8: "Có mất phí không?",
+      ft7p: "Trường tiếng Trung dùng sách khác? Dán chữ của từng bài vào. Chữ trùng được bỏ tự động, có thể luyện hoặc in ngay.",
+      ft7h: "Tự soạn một cuốn sách",
+      mkP2: "Tô, viết theo mẫu hoặc tự viết. Trên iPad nên dùng Apple Pencil; trên iPhone thì viết bằng ngón tay.",
+      mkP: "Viết xong có điểm ngay. Nét ngược hướng, lệch hoặc thiếu được đánh dấu ngay trên chữ bạn vừa viết, không phải đoán.",
+      mkH: "Viết trên màn hình, biết nét nào sai",
+      pn4: "Ảnh không cho thấy thứ tự nét, nên luyện trên giấy không bao giờ bị trừ điểm vì thứ tự nét.",
+      _title: "ZiziWrite · Luyện viết chữ Hán trên iPad và iPhone",
       brand: "ZiziWrite", navPaper: "Luyện trên giấy", navFeatures: "Tính năng", navParents: "Phụ huynh", navFaq: "Hỏi đáp", navContact: "Liên hệ",
       eyebrow: "iPad · iPhone · Theo sách giáo khoa tiểu học Trung Quốc",
-      h1: "Học viết chữ Hán, từng nét một",
-      lead: "Học chữ mới theo thứ tự sách, ôn lại theo đường cong quên lãng, và mỗi chữ đều được chấm điểm tự động. Giờ đây chữ viết trên giấy cũng được ghi lại chỉ bằng một tấm ảnh.",
-      ctaStore: "Tải trên App Store", ctaPaper: "Xem luyện trên giấy →",
-      f1: "iPadOS / iOS 17 trở lên", f2: "Không quảng cáo · Không tài khoản", f3: "Không thu thập dữ liệu cá nhân", f4: "7 ngôn ngữ",
-      scoreTxt: "Viết đẹp lắm!",
-      pTag: "Mới trong 1.1", pH: "Viết trên giấy, chụp ảnh là chấm điểm",
-      pSub: "Bé vẫn viết bằng bút chì trên giấy, bạn chỉ cần chụp một tấm ảnh. Từng ô được nhận diện, chấm điểm và đưa vào lịch ôn tập. Không cần máy quét, không phải nhập tay.",
-      s1h: "In phiếu luyện viết", s1p: "Chạm “In phiếu luyện viết” ở bất kỳ trang luyện nào. Khổ A4 hoặc Letter, mỗi dòng 8 ô.",
-      s2h: "Chụp một tấm ảnh", s2p: "Quét mã QR trên phiếu bằng Camera của iPad hoặc iPhone để mở thẳng phần chụp, hoặc chạm “Ghi bài luyện trên giấy” trong ứng dụng. Giữ bốn ô vuông đen ở góc trong khung hình.",
-      s3h: "Từng ô được chấm điểm", s3p: "Ứng dụng nhận ra phiếu của ai, trang nào, chấm từng ô, bỏ qua ô trống và cho phép sửa kết quả hàng loạt.",
-      pn1: "Kết quả được tính vào Ôn tập hôm nay, nhiệm vụ, tiến độ và thành tích, như khi viết trong ứng dụng.",
+      h1: "In bài theo sách, viết ra giấy, chụp ảnh để chấm",
+      lead: "Bé viết bằng bút chì trên giấy. Bạn chụp một tấm ảnh, từng ô được chấm, lưu lại và xếp lịch ôn. Thích viết trên màn hình? Viết xong là thấy ngay nét nào sai.",
+      ctaStore: "Tải trên App Store", ctaPaper: "Xem cách dùng →",
+      f1: "iPadOS / iOS 17 trở lên", f2: "Hiện miễn phí · Không quảng cáo · Không tài khoản", f3: "Dữ liệu luyện viết chỉ ở trên máy và iCloud của bạn", f4: "7 ngôn ngữ",
+      
+      pTag: "Ba bước", pH: "Viết trên giấy, chụp ảnh để chấm",
+      pSub: "Vẫn là giấy và bút chì quen thuộc. Không cần máy quét, không phải nhập tay. Điểm chỉ để tham khảo; đạt hay chưa là do bạn quyết định.",
+      s1h: "In phiếu luyện viết", s1p: "Chọn sách rồi chạm “Luyện trên giấy”: chữ của hôm nay, của cả tuần, hoặc chữ bạn tự chọn. Bạn xem lại danh sách trước khi in. Khổ A4, Letter hoặc PDF.",
+      s2h: "Chụp một tấm ảnh", s2p: "Quét mã QR trên phiếu bằng Camera của iPad hoặc iPhone, hoặc chạm “Chụp để chấm” trong “Luyện trên giấy”. Giấy xoay ngang hay ngược đều được, chỉ cần thấy đủ bốn ô vuông đen ở góc.",
+      s3h: "Từng ô được chấm tự động", s3p: "Ứng dụng nhận ra phiếu của ai, trang nào. Chữ sai hoặc thiếu nét được ghi “Luyện thêm nhé”, ô trống được bỏ qua. Bạn có thể sửa bất kỳ kết quả nào.",
+      pn1: "Bài viết trên giấy được tính như khi viết trong ứng dụng: vào ôn tập, nhiệm vụ và thành tích.",
       pn2: "Chụp lại cùng một tờ, ứng dụng sẽ hỏi ghi đè, bỏ qua hay giữ cả hai.",
       pn3: "Mỗi phiếu có mã riêng nên phiếu của nhiều bé không bao giờ bị lẫn.",
-      ftH: "Mỗi ngày mười phút, nhớ thật lâu",
-      ft1h: "Học theo sách", ft1p: "Danh sách chữ từ lớp 1 đến lớp 6 của sách giáo khoa quốc gia. Mỗi ngày vài chữ mới theo thứ tự sách, hoặc tự soạn sách riêng.",
-      ft2h: "Ôn tập hôm nay", ft2p: "Chữ quay lại đúng lúc cần ôn, chữ yếu nhất trước, theo đường cong quên lãng.",
+      ft1h: "Học theo sách", ft1p: "Chữ trong sách Ngữ văn tiểu học toàn quốc của Trung Quốc, lớp 1 đến lớp 6, cả bản mới và bản 2019. Chọn một cuốn rồi học, ôn và kiểm tra ngay trong đó.",
+      ft2h: "Bậc thang ôn tập", ft2p: "Chữ đã thuộc được viết lại từ trí nhớ sau 1, 3, 7, 14 và 30 ngày. Đạt hết thì thành “Thuộc hẳn”. Chữ nào chưa đạt sẽ quay lại vào hôm sau.",
       ft3h: "Thứ tự nét và phát âm", ft3p: "Hoạt hình thứ tự nét, đọc pinyin, nghĩa, từ ghép và câu ví dụ cho từng chữ.",
-      ft4h: "Tô, viết theo mẫu, tự viết", ft4p: "Viết bằng Apple Pencil. Nét và thứ tự nét được kiểm tra tự động, kèm điểm và gợi ý.",
+      
       ft5h: "Kiểm tra", ft5p: "Nhiều dạng câu hỏi, tập trung vào chữ học trong 7 ngày gần đây và chữ đến hạn ôn.",
       ft6h: "Thành tích", ft6p: "Huy hiệu cho viết chữ, viết đẹp, kiên trì, kiểm tra và hoàn thành nhiệm vụ.",
-      paH: "Phụ huynh yên tâm", paSub: "Không cần ngồi cạnh vẫn biết bé đã luyện gì và luyện thế nào.",
+      paH: "Ứng dụng hỗ trợ, bạn quyết định", paSub: "Ứng dụng chọn chữ, làm phiếu, chấm bước đầu và xếp lịch ôn. Bạn xem qua, động viên bé và quyết định đạt hay chưa.",
       pa1h: "Giao nhiệm vụ", pa1p: "Giao bất kỳ trang luyện hay bài kiểm tra nào. Màn hình giữ ở nhiệm vụ đến khi phụ huynh xác nhận.",
       pa2h: "Nhật ký học", pa2p: "Xem theo ngày, theo tuần, theo bài kiểm tra và theo nhiệm vụ. Mọi chữ bé viết đều được lưu.",
       pa3h: "Mật khẩu phụ huynh (tùy chọn)", pa3p: "Khi đặt mật khẩu 4 số, vào Cài đặt, kết thúc sớm và xác nhận nhiệm vụ đều cần mật khẩu.",
@@ -511,38 +623,50 @@ details p{margin:0 0 16px;color:var(--mute)}
       q2: "Chuyển dữ liệu sang thiết bị mới thế nào?", a2: "Đăng nhập cùng tài khoản Apple trên cả hai thiết bị và bật đồng bộ iCloud trong Cài đặt. Vài phút sau sẽ tự đồng bộ, hoặc chạm “Đồng bộ ngay”.",
       q3: "Đã đổi ngôn ngữ nhưng phần dịch vẫn là ngôn ngữ cũ", a3: "Ngôn ngữ dịch của hệ thống được chọn khi mở ứng dụng. Sau khi đổi, hãy vuốt tắt ZiziWrite rồi mở lại.",
       q4: "Quên mật khẩu phụ huynh", a4: "Mật khẩu chỉ lưu trên thiết bị này. Hãy email cho chúng tôi; nếu dữ liệu đã đồng bộ iCloud, bạn cũng có thể cài lại ứng dụng rồi bật lại đồng bộ.",
-      q5: "Apple Pencil không viết được", a5: "Kiểm tra Apple Pencil đã kết nối và còn pin. Muốn viết bằng tay, bật nút “Ngón tay” ở góc trên bên trái trang viết.",
-      q6: "Danh sách chữ hơi khác sách của tôi", a6: "Các lần in có khác biệt nhỏ. Báo cho chúng tôi qua “Góp ý” trong ứng dụng, hoặc dùng “Sách tự soạn”.",
+      q5: "Apple Pencil không viết được", a5: "Kiểm tra Apple Pencil đã kết nối và còn pin. Muốn viết bằng tay, bật nút “Ngón tay” ở trang viết.",
+      q6: "Danh sách chữ hơi khác sách của tôi", a6: "Các lần in có khác biệt nhỏ. Báo cho chúng tôi qua “Góp ý” trong ứng dụng, hoặc chạm “Tự soạn” để làm theo sách của bạn.",
       q7: "Xóa toàn bộ dữ liệu thế nào?", a7: "Xóa bé và mọi dữ liệu trong cài đặt của bé, hoặc xóa ứng dụng. Nếu đã dùng iCloud, có thể xóa dữ liệu ZiziWrite trong Cài đặt → Tài khoản Apple → iCloud → Quản lý dung lượng.",
       ctH: "Liên hệ", ctP: "Thấy chữ, cách đọc hay thứ tự nét sai, hoặc có góp ý? Hãy email cho chúng tôi; thường trả lời trong 3 ngày làm việc.",
-      cr1: "Dữ liệu nét và tự hình: Make Me a Hanzi (Arphic Public License / GNU LGPL). Nghĩa, từ ghép và câu ví dụ do ZiziWrite soạn cho trẻ. Danh sách chữ dựa trên bảng chữ công bố của sách tiểu học; ZiziWrite là công cụ độc lập, không liên quan đến nhà xuất bản nào.",
+      cr1: "Dữ liệu nét và tự hình: Make Me a Hanzi (Arphic Public License). Nghĩa, từ ghép và câu ví dụ do ZiziWrite soạn cho trẻ. Danh sách chữ dựa trên bảng chữ công bố của sách tiểu học; ZiziWrite là công cụ độc lập, không liên quan đến nhà xuất bản nào.",
       privacy: "Chính sách quyền riêng tư", versions: "Lịch sử phiên bản"
     },
     ko: {
-      _title: "ZiziWrite · 아이를 위한 iPad·iPhone 한자 쓰기 연습",
+      navBooks: "교재", navNext: "출시 예정", soonNote: "1.4.0 버전이 곧 나옵니다. 이 페이지의 소개와 화면은 모두 1.4.0이며, 지금 App Store에 있는 버전은 1.3.0입니다.", v14: "1.4.0 새 기능", bkH: "교과서에 더해, 원할 때 책을 추가하세요", bkP: "중국 초등 국어 교과서 1~6학년, 새 판과 2019년판이 책장에 들어 있어요. 다른 책은 필요할 때 내려받고, 필요 없으면 치우면 돼요. 쓴 글자는 그대로 남아요.", bkc1: "책장: 지난번에 하던 곳부터 이어서", bkc2: "시리즈 추가: 한 번 눌러 다운로드", bk1h: "고전", bk1p: "당시, 송·원·명·청 시, 삼자경(발췌), 백가성(앞 80개 성), 천자문", bk2h: "재미있는 한자", bk2p: "우리 주변의 사물, 자연, 절기와 명절, 성어 이야기, 헷갈리기 쉬운 글자", bk3h: "상용자 더 배우기", bk3p: "교과서에 없는 상용자를 물과 식물, 몸, 동물 같은 주제별로 5권에 담았어요", ftH: "처음 만나서 완전히 익힐 때까지", ft8h: "붓과 만년필", ft8p: "붓은 획의 시작과 누름, 날카로운 끝까지 보여 줘요. 만년필로 바꿔도 돼요.", phH: "iPhone에서도 똑같이", phP: "교재, 연습, 인쇄가 모두 같아요. 손가락으로 쓰거나, 인쇄해서 종이에 쓴 뒤 iPhone으로 찍어 확인하세요.", ph1: "교재 고르기", ph2: "글자 배우기", ph3: "어느 획이 틀렸는지 보기", ph4: "일주일 치 인쇄", nxTag: "출시 예정", nxH: "지금 준비하고 있어요", nxP: "아직 준비 중이라 앱에는 없어요. 완성되는 대로 하나씩 내놓으며, 계획은 바뀔 수 있어요.", nx1h: "복습 알림", nx1p: "복습할 글자가 있으면 기기에서 알려 줘요. 처음에는 꺼져 있고 보호자가 켜요.", nx2h: "한자의 유래", nx2p: "한 글자가 갑골문, 금문, 소전을 거쳐 오늘의 모습이 된 과정을 보여 줘요.", nx3h: "더 많은 책", nx3p: "글자 수수께끼부터 시작해요. 앱을 업데이트하지 않아도 책장에서 내려받을 수 있어요.", q11: "인터넷이 없어도 쓸 수 있나요?", a11: "네. 교과서는 항상 앱 안에 있어요. 다른 책은 한 번 내려받으면 인터넷 없이도 쓸 수 있어요.",
+      a10: "네. '직접 만들기'를 누르고 단원별 글자를 입력하거나 붙여 넣으면 학교 진도에 맞춰 연습하고 인쇄할 수 있어요. 기본 글자 목록은 간체자예요.",
+      q10: "아이의 중국어 학교는 다른 교재를 써요. 쓸 수 있나요?",
+      a9: "네. iPhone으로 인쇄하고, 아이가 종이에 쓰면 iPhone으로 사진을 찍으세요. Android 버전은 아직 없어요.",
+      q9: "iPad나 Apple Pencil이 없어도 되나요?",
+      a8: "지금은 무료로 받아 쓸 수 있어요. 광고도 앱 내 구입도 없어요.",
+      q8: "유료인가요?",
+      ft7p: "중국어 학교에서 다른 교재를 쓰나요? 단원별 글자를 붙여 넣으세요. 겹치는 글자는 자동으로 빠지고, 바로 연습하고 인쇄할 수 있어요.",
+      ft7h: "나만의 교재 만들기",
+      mkP2: "따라 쓰기, 보고 쓰기, 외워 쓰기 모두 돼요. iPad에서는 Apple Pencil을 추천하고, iPhone에서는 손가락으로 써요.",
+      mkP: "쓰자마자 점수가 나와요. 방향이 반대이거나 어긋나거나 빠진 획을 내가 쓴 글자 위에 바로 표시해요.",
+      mkH: "화면에 쓰면<br>틀린 획을 알려 줘요",
+      pn4: "사진으로는 획순을 알 수 없어서, 종이 연습에서는 획순으로 감점하지 않아요.",
+      _title: "ZiziWrite · iPad와 iPhone으로 하는 한자(중국어) 쓰기 연습",
       brand: "ZiziWrite", navPaper: "종이 연습", navFeatures: "기능", navParents: "부모", navFaq: "자주 묻는 질문", navContact: "문의",
       eyebrow: "iPad · iPhone · 중국 초등 교과서 연계",
-      h1: "한 획 한 획,<br>중국어 글자 쓰기",
-      lead: "교과서 순서대로 새 글자를 배우고, 망각 곡선에 맞춰 복습하고, 글자마다 자동으로 점수를 받아요. 이제 종이에 쓴 글자도 사진 한 장으로 기록돼요.",
-      ctaStore: "App Store에서 다운로드", ctaPaper: "종이 연습 보기 →",
-      f1: "iPadOS / iOS 17 이상", f2: "광고 없음 · 계정 없음", f3: "개인정보 수집 안 함", f4: "7개 언어",
-      scoreTxt: "아주 잘 썼어요!",
-      pTag: "1.1 새 기능", pH: "종이에 쓰고, 사진으로 채점",
-      pSub: "아이는 지금처럼 연필로 종이에 쓰고, 부모는 사진 한 장만 찍으면 돼요. 칸마다 알아보고 채점해 복습 일정에 넣어요. 스캐너도, 직접 입력도 필요 없어요.",
-      s1h: "연습지 인쇄", s1p: "어느 연습 화면에서든 '연습지 인쇄'를 누르세요. A4 또는 Letter, 한 줄에 8칸.",
-      s2h: "사진 한 장", s2p: "iPad 또는 iPhone 카메라로 연습지의 QR 코드를 스캔하면 바로 촬영 화면이 열려요. 앱에서 '종이 연습 기록'을 눌러도 돼요. 네 모서리의 검은 네모가 보이게 찍으세요.",
-      s3h: "칸마다 자동 채점", s3p: "누구의 몇 쪽인지 알아보고 칸마다 채점해요. 빈칸은 건너뛰고, 결과는 한꺼번에 바꿀 수 있어요.",
-      pn1: "결과는 앱에서 쓴 것처럼 오늘의 복습, 과제, 진도, 업적에 반영돼요.",
+      h1: "교과서대로 인쇄하고,<br>종이에 쓰고,<br>사진으로 채점",
+      lead: "아이는 연필로 종이에 쓰고, 부모는 사진 한 장만 찍으세요. 칸마다 채점하고 기록하고 복습 일정까지 잡아 줘요. 화면에 쓰면 어느 획이 틀렸는지 바로 보여 줘요.",
+      ctaStore: "App Store에서 다운로드", ctaPaper: "사용 방법 보기 →",
+      f1: "iPadOS / iOS 17 이상", f2: "현재 무료 · 광고 없음 · 계정 없음", f3: "연습 기록은 내 기기와 내 iCloud에만", f4: "7개 언어",
+      
+      pTag: "세 단계면 끝", pH: "종이에 쓰고, 사진으로 채점",
+      pSub: "익숙한 종이와 연필 그대로예요. 스캐너도, 직접 입력도 필요 없어요. 점수는 참고용이고, 통과 여부는 부모님이 정해요.",
+      s1h: "연습지 인쇄", s1p: "교재를 고르고 '종이 연습'을 누르세요. 오늘의 글자, 일주일 치 글자, 직접 고른 글자를 인쇄 전에 확인할 수 있어요. A4, Letter, PDF 모두 돼요.",
+      s2h: "사진 한 장", s2p: "iPad나 iPhone 카메라로 연습지의 QR 코드를 스캔하거나, '종이 연습'에서 '사진 채점'을 누르세요. 옆으로 또는 거꾸로 찍어도 돼요. 네 모서리의 검은 네모만 모두 나오게 해 주세요.",
+      s3h: "칸마다 자동 채점", s3p: "누구의 몇 쪽인지 알아봐요. 틀린 글자나 빠진 획은 '더 연습해요'로 표시하고 빈칸은 건너뛰어요. 결과는 언제든 바꿀 수 있어요.",
+      pn1: "종이에 쓴 것도 앱에서 쓴 것처럼 복습, 과제, 업적에 반영돼요.",
       pn2: "같은 종이를 다시 찍으면 덮어쓸지, 건너뛸지, 둘 다 둘지 물어봐요.",
       pn3: "연습지마다 식별 코드가 있어 여러 아이의 종이가 섞여도 헷갈리지 않아요.",
-      ftH: "하루 10분, 오래 기억에 남게",
-      ft1h: "교과서로 배우기", ft1p: "전국 교과서 1~6학년 글자 목록. 교과서 순서대로 매일 새 글자 몇 개, 또는 사용자 교과서를 직접 만들 수 있어요.",
-      ft2h: "오늘의 복습", ft2p: "복습할 때가 된 글자가 돌아와요. 약한 글자부터, 망각 곡선에 맞춰서요.",
+      ft1h: "교과서로 배우기", ft1p: "중국 초등 국어 국정 교과서 1~6학년 글자를 새 판과 2019년 판 모두 담았어요. 한 권을 고르면 학습, 복습, 퀴즈를 그 안에서 해요.",
+      ft2h: "복습 계단", ft2p: "익힌 글자를 1, 3, 7, 14, 30일 뒤에 외워서 써요. 모두 통과하면 '완전히 익힘'이 돼요. 통과하지 못한 글자는 다음 날 다시 나와요.",
       ft3h: "획순과 발음", ft3p: "글자마다 획순 애니메이션, 병음 발음, 뜻, 단어, 예문이 있어요.",
-      ft4h: "따라 쓰기, 보고 쓰기, 외워 쓰기", ft4p: "Apple Pencil로 쓰면 획과 획순을 자동으로 검사하고 점수와 팁을 알려 줘요.",
+      
       ft5h: "테스트", ft5p: "여러 문제 유형으로 최근 7일에 배운 글자를 중심으로, 복습할 글자도 함께 테스트해요.",
       ft6h: "업적", ft6p: "글씨 쓰기, 잘 쓰기, 꾸준함, 테스트, 과제 완료로 배지를 받으면 더 즐겁게 연습해요.",
-      paH: "부모는 편하게", paSub: "옆에 계속 있지 않아도 아이가 무엇을 얼마나 잘 연습했는지 알 수 있어요.",
+      paH: "앱은 돕고,<br>결정은 부모님이", paSub: "앱이 글자를 고르고, 연습지를 만들고, 먼저 채점하고, 복습 일정을 잡아요. 부모님은 살펴보고 격려하고 통과 여부를 정해 주세요.",
       pa1h: "과제 주기", pa1p: "어떤 연습이나 테스트든 과제로 줄 수 있어요. 부모가 확인할 때까지 과제 화면에 머물러요.",
       pa2h: "학습 기록", pa2p: "날짜별, 주별, 테스트별, 과제별로 볼 수 있고, 아이가 쓴 글자가 모두 남아요.",
       pa3h: "부모 암호(선택)", pa3p: "4자리 암호를 설정하면 설정, 일찍 끝내기, 과제 확인에 암호가 필요해요.",
@@ -553,38 +677,50 @@ details p{margin:0 0 16px;color:var(--mute)}
       q2: "새 기기로 기록을 옮기려면?", a2: "두 기기에서 같은 Apple 계정으로 로그인하고 설정에서 iCloud 동기화를 켜세요. 몇 분 뒤 자동으로 맞춰지고, '지금 동기화'를 눌러도 돼요.",
       q3: "언어를 바꿨는데 번역은 예전 언어예요", a3: "시스템 번역 언어는 앱을 열 때 정해져요. 언어를 바꾼 뒤 앱 전환기에서 ZiziWrite를 닫았다가 다시 여세요.",
       q4: "부모 암호를 잊었어요", a4: "암호는 이 기기에만 저장돼요. 메일로 알려 주세요. 기록이 iCloud에 동기화되어 있다면 앱을 다시 설치하고 동기화를 켜서 되찾을 수도 있어요.",
-      q5: "Apple Pencil로 써지지 않아요", a5: "Apple Pencil이 연결되어 있고 충전되었는지 확인하세요. 손가락으로 쓰려면 쓰기 화면 왼쪽 위의 '손가락' 스위치를 켜세요.",
-      q6: "글자 목록이 제 교과서와 조금 달라요", a6: "인쇄본마다 조금씩 차이가 있어요. 앱의 '피드백'으로 알려 주시거나 '사용자 교과서'를 만들어 보세요.",
+      q5: "Apple Pencil로 써지지 않아요", a5: "Apple Pencil이 연결되어 있고 충전되었는지 확인하세요. 손가락으로 쓰려면 쓰기 화면에서 '손가락' 스위치를 켜세요.",
+      q6: "글자 목록이 제 교과서와 조금 달라요", a6: "인쇄본마다 조금씩 차이가 있어요. 앱의 '피드백'으로 알려 주시거나, '직접 만들기'로 내 교재에 맞춰 보세요.",
       q7: "모든 데이터를 지우려면?", a7: "아이 설정에서 아이와 모든 기록을 삭제하거나 앱을 삭제하세요. iCloud를 썼다면 설정 → Apple 계정 → iCloud → 저장 공간 관리에서 ZiziWrite 데이터를 지울 수 있어요.",
       ctH: "문의하기", ctP: "글자, 발음, 획순 오류나 제안이 있으면 메일 주세요. 보통 영업일 3일 안에 답장해요.",
-      cr1: "획과 글꼴 데이터: Make Me a Hanzi (Arphic Public License / GNU LGPL). 뜻, 단어, 예문은 ZiziWrite가 아이들을 위해 썼어요. 글자 목록은 공개된 초등 교과서 목록을 바탕으로 했으며, ZiziWrite는 출판사와 관련 없는 독립 연습 도구예요.",
+      cr1: "획과 글꼴 데이터: Make Me a Hanzi (Arphic Public License). 뜻, 단어, 예문은 ZiziWrite가 아이들을 위해 썼어요. 글자 목록은 공개된 초등 교과서 목록을 바탕으로 했으며, ZiziWrite는 출판사와 관련 없는 독립 연습 도구예요.",
       privacy: "개인정보 처리방침", versions: "버전 기록"
     },
     ja: {
-      _title: "ZiziWrite · 子ども向け iPad・iPhone 漢字（中国語）書き取り練習",
+      navBooks: "教科書", navNext: "近日公開", soonNote: "バージョン 1.4.0 をまもなく公開します。このページの説明と画面はすべて 1.4.0 のもので、App Store では現在 1.3.0 を配信中です。", v14: "1.4.0 の新機能", bkH: "教科書に加えて、読みたい本をいつでも追加", bkP: "中国の小学校国語教科書、1〜6年生の新版と2019年版が本棚に入っています。ほかの本は必要なときにダウンロードし、いらなくなったら外せます。書いた字はそのまま残ります。", bkc1: "本棚：前回の続きから", bkc2: "シリーズを追加：タップでダウンロード", bk1h: "古典", bk1p: "唐詩、宋・元・明・清の詩、三字経（抜粋）、百家姓（最初の80姓）、千字文", bk2h: "楽しく漢字", bk2p: "身のまわりのもの、自然、二十四節気と行事、成語の物語、まちがえやすい字", bk3h: "常用字をもっと", bk3p: "教科書にない常用字を、水と植物、体、動物などのテーマで5冊に", ftH: "はじめての字が、完全に身につくまで", ft8h: "筆と万年筆", ft8p: "筆では、起筆や押さえ、はらいの先まで表れます。万年筆にも切り替えられます。", phH: "iPhone でも同じように", phP: "教科書も練習も印刷も同じです。指で書くことも、印刷して紙に書き、iPhone で撮って確認することもできます。", ph1: "教科書を選ぶ", ph2: "一字を学ぶ", ph3: "どの画が違うか見る", ph4: "1週間分を印刷", nxTag: "近日公開", nxH: "いま準備していること", nxP: "まだ準備中で、アプリには入っていません。できたものから順に公開します。計画は変わることがあります。", nx1h: "見直しのお知らせ", nx1p: "見直す字があるとき、端末でお知らせします。最初はオフで、保護者がオンにします。", nx2h: "漢字の成り立ち", nx2p: "一つの字が甲骨文・金文・小篆から今の形になるまでを見られます。", nx3h: "もっとたくさんの本", nx3p: "まずは漢字のなぞなぞから。アプリを更新しなくても、本棚からダウンロードできます。", q11: "インターネットがなくても使えますか？", a11: "はい。教科書は常にアプリの中にあります。ほかの本も一度ダウンロードすれば、オフラインで使えます。",
+      a10: "はい。「自分で作る」をタップして、課ごとに字を入力または貼り付ければ、学校の進度に合わせて練習や印刷ができます。内蔵の字は簡体字です。",
+      q10: "子どもの中国語学校では別の教科書を使っています。使えますか？",
+      a9: "いいえ。iPhone から印刷し、お子さんが紙に書いたら iPhone で撮影するだけです。Android 版はまだありません。",
+      q9: "iPad や Apple Pencil は必要ですか？",
+      a8: "現在は無料でダウンロードして使えます。広告もアプリ内課金もありません。",
+      q8: "料金はかかりますか？",
+      ft7p: "中国語学校の教科書が違っても大丈夫。課ごとに字を貼り付けるだけで、重複は自動で除かれ、すぐに練習や印刷ができます。",
+      ft7h: "自分で教科書を作る",
+      mkP2: "なぞり書き、見て書く、書き取りのどれでも。iPad では Apple Pencil がおすすめ、iPhone では指で書きます。",
+      mkP: "書き終えるとすぐに採点。向きが逆の画、ずれた画、足りない画を、自分が書いた字の上に表示します。",
+      mkH: "画面に書けば、<br>まちがえた画がわかる",
+      pn4: "写真では筆順がわからないため、紙の練習で筆順による減点はありません。",
+      _title: "ZiziWrite · iPad と iPhone で中国語の漢字練習",
       brand: "ZiziWrite", navPaper: "紙で練習", navFeatures: "機能", navParents: "保護者", navFaq: "よくある質問", navContact: "お問い合わせ",
       eyebrow: "iPad · iPhone · 中国の小学校教科書に対応",
-      h1: "一画ずつ、<br>漢字を書こう",
-      lead: "教科書の順に新しい字を学び、忘却曲線に合わせて復習し、1字ごとに自動で採点。紙に書いた字も、写真1枚で取り込めるようになりました。",
-      ctaStore: "App Store からダウンロード", ctaPaper: "紙で練習を見る →",
-      f1: "iPadOS / iOS 17 以降", f2: "広告なし・アカウント不要", f3: "個人情報を収集しません", f4: "7つの言語",
-      scoreTxt: "上手に書けたね！",
-      pTag: "1.1 の新機能", pH: "紙に書いて、写真で採点",
-      pSub: "子どもはいつも通り鉛筆で紙に書き、保護者は写真を1枚撮るだけ。マスごとに認識・採点して復習の予定に入ります。スキャナーも手入力も不要です。",
-      s1h: "プリントを印刷", s1p: "どの練習画面でも「練習プリントを印刷」をタップ。A4 またはレター、1行8マス。",
-      s2h: "写真を1枚", s2p: "iPad や iPhone のカメラで用紙の QR コードを読み取ると、すぐに撮影画面が開きます。アプリの「紙の練習を取り込む」からも取り込めます。四隅の黒い四角が入るように撮影してください。",
-      s3h: "マスごとに自動採点", s3p: "誰の何ページかを認識してマスごとに採点。空欄はスキップし、結果はまとめて変更できます。",
-      pn1: "結果はアプリで書いたときと同じく、今日の復習・課題・進み具合・実績に反映されます。",
+      h1: "教科書から印刷、<br>紙に書いて、<br>写真で添削",
+      lead: "お子さんは鉛筆で紙に書き、保護者は写真を1枚撮るだけ。1マスずつ添削して記録し、見直しの予定も立てます。画面に書けば、どの画をまちがえたかがすぐわかります。",
+      ctaStore: "App Store からダウンロード", ctaPaper: "使い方を見る →",
+      f1: "iPadOS / iOS 17 以降", f2: "現在無料・広告なし・アカウント不要", f3: "練習の記録は自分の端末と iCloud だけに", f4: "7つの言語",
+      
+      pTag: "3ステップ", pH: "紙に書いて、写真で添削",
+      pSub: "使うのはいつもの紙と鉛筆。スキャナーも手入力も不要です。点数は目安で、合格かどうかは保護者が決めます。",
+      s1h: "プリントを印刷", s1p: "教科書を選んで「紙で練習」をタップ。今日の字、1週間分の字、自分で選んだ字を、印刷の前に確認できます。A4、レター、PDF に対応。",
+      s2h: "写真を1枚", s2p: "iPad や iPhone のカメラで用紙の QR コードを読み取るか、「紙で練習」の「撮影して添削」をタップ。横向きでも逆さまでも大丈夫です。四隅の黒い四角が入るように撮ってください。",
+      s3h: "1マスずつ自動で添削", s3p: "誰の何ページかを認識します。まちがえた字や足りない画は「もう少し練習」と表示し、空欄はとばします。結果はどのマスも変更できます。",
+      pn1: "紙に書いた分も、アプリで書いたときと同じく、見直し・課題・実績に反映されます。",
       pn2: "同じ用紙を撮り直すと、上書き・スキップ・両方残すのどれにするか確認します。",
       pn3: "プリントごとに識別コードがあるので、複数の子どもの用紙が混ざっても間違えません。",
-      ftH: "1日10分、しっかり身につく",
-      ft1h: "教科書で学ぶ", ft1p: "全国版教科書の1〜6年生の字リスト。教科書の順に毎日いくつか新しい字を。カスタム教科書も作れます。",
-      ft2h: "今日の復習", ft2p: "復習の時期が来た字が戻ってきます。苦手な字から、忘却曲線に合わせて。",
+      ft1h: "教科書で学ぶ", ft1p: "中国の全国版・小学校国語教科書、1〜6年生の字を新版と2019年版で収録。1冊選べば、学習も見直しもテストもその中でできます。",
+      ft2h: "見直しの階段", ft2p: "習得した字を1・3・7・14・30日後に何も見ずに書きます。すべて合格すると「完全に習得」。合格できなかった字は翌日もう一度。",
       ft3h: "筆順と発音", ft3p: "1字ごとに筆順アニメーション、ピンインの読み上げ、意味、熟語、例文。",
-      ft4h: "なぞり書き・見て書く・書き取り", ft4p: "Apple Pencil で書くと、画と筆順を自動でチェックし、点数とアドバイスを表示します。",
+      
       ft5h: "テスト", ft5p: "いろいろな問題形式で、最近7日間に学んだ字を中心に、復習すべき字も出題します。",
       ft6h: "実績", ft6p: "書く・上手に書く・続ける・テスト・課題完了でメダルがもらえ、やる気が続きます。",
-      paH: "保護者も安心", paSub: "ずっとそばにいなくても、何をどれだけ練習したかがわかります。",
+      paH: "アプリが手伝い、<br>決めるのは保護者", paSub: "字を選び、プリントを作り、最初の添削をして、見直しの予定を立てるのはアプリの役目。保護者は目を通して励まし、合格かどうかを決めます。",
       pa1h: "課題を出す", pa1p: "どの練習やテストも課題にできます。保護者が確認するまで課題の画面のままです。",
       pa2h: "学習記録", pa2p: "日ごと・週ごと・テスト・課題で確認でき、書いた字はすべて残ります。",
       pa3h: "保護者パスコード（任意）", pa3p: "4桁のパスコードを設定すると、設定・途中終了・課題の確認にパスコードが必要です。",
@@ -595,11 +731,11 @@ details p{margin:0 0 16px;color:var(--mute)}
       q2: "新しい端末に記録を移すには？", a2: "両方の端末で同じ Apple アカウントにサインインし、設定で iCloud 同期をオンにします。数分で同期されます。「今すぐ同期」も使えます。",
       q3: "言語を変えたのに翻訳が前の言語のまま", a3: "システム翻訳の言語はアプリを開いたときに決まります。言語を変えたら、App スイッチャーで ZiziWrite を閉じて開き直してください。",
       q4: "保護者パスコードを忘れた", a4: "パスコードはこの端末にだけ保存されています。メールでご連絡ください。iCloud に同期済みなら、アプリを入れ直して同期をオンにすると記録を戻せます。",
-      q5: "Apple Pencil で書けない", a5: "Apple Pencil が接続され、充電されているか確認してください。指で書くには、書く画面の左上の「指」スイッチをオンにします。",
-      q6: "字のリストが手元の教科書と少し違う", a6: "刷によって少し違いがあります。アプリの「フィードバック」で教えていただくか、「カスタム教科書」を作ってください。",
+      q5: "Apple Pencil で書けない", a5: "Apple Pencil が接続され、充電されているか確認してください。指で書くには、書く画面で「指」スイッチをオンにします。",
+      q6: "字のリストが手元の教科書と少し違う", a6: "刷によって少し違いがあります。アプリの「フィードバック」で教えていただくか、「自分で作る」でお手元の教科書に合わせてください。",
       q7: "すべてのデータを削除するには？", a7: "子どもの設定で子どもとすべての記録を削除するか、アプリを削除します。iCloud を使った場合は、設定 → Apple アカウント → iCloud → ストレージを管理 から ZiziWrite のデータも削除できます。",
       ctH: "お問い合わせ", ctP: "字・読み・筆順の誤りやご提案があれば、メールでお知らせください。通常3営業日以内にお返事します。",
-      cr1: "筆画と字形のデータ：Make Me a Hanzi（Arphic Public License / GNU LGPL）。意味・熟語・例文は ZiziWrite が子ども向けに書いたものです。字のリストは公開されている小学校教科書の字表に基づいています。ZiziWrite は出版社とは関係のない独立した練習ツールです。",
+      cr1: "筆画と字形のデータ：Make Me a Hanzi（Arphic Public License）。意味・熟語・例文は ZiziWrite が子ども向けに書いたものです。字のリストは公開されている小学校教科書の字表に基づいています。ZiziWrite は出版社とは関係のない独立した練習ツールです。",
       privacy: "プライバシーポリシー", versions: "バージョン履歴"
     }
   };
