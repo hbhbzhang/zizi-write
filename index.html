@@ -201,6 +201,12 @@ figcaption{margin-top:12px;color:var(--mute);font-size:15px;text-align:center}
 .phone-row figure{margin:0}
 .phone-row img{display:block;width:100%;height:auto;border-radius:26px;border:5px solid #2a2622;box-shadow:var(--shadow)}
 @media (max-width:820px){.phone-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(18px,5vw,40px));padding:0 clamp(18px,5vw,40px) 12px}.phone-row figure{flex:0 0 min(62vw,260px);scroll-snap-align:center}}
+/* 视频 */
+.film{padding:clamp(48px,7vw,88px) 0}
+.film-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
+@media (max-width:820px){.film-grid{grid-template-columns:1fr}}
+.film h2{font-size:clamp(30px,4.2vw,48px)}
+.film video{display:block;justify-self:center;width:min(100%,340px);height:auto;aspect-ratio:9/16;border-radius:26px;border:5px solid #2a2622;background:#fbf6ec;box-shadow:var(--shadow)}
 .next{padding:clamp(56px,8vw,104px) 0 0}
 .next article{border-style:dashed}
 h2,h3.big{text-wrap:balance}
@@ -239,7 +245,7 @@ h2,h3.big{text-wrap:balance}
       <p class="lead" data-i="lead">孩子用铅笔在纸上写，你拍一张照片，每一格自动批改、记下进度，到时间再安排复查。想在屏幕上写也行，写完直接标出错在哪一笔。</p>
       <div class="cta">
         <a class="btn primary" href="https://apps.apple.com/app/id6843187774" data-i="ctaStore">在 App Store 下载</a>
-        <a class="btn ghost" href="#paper" data-i="ctaPaper">看看怎么用 →</a>
+        <a class="btn ghost" href="#video" data-i="ctaPaper">看看怎么用 →</a>
       </div>
       <ul class="facts">
         <li data-i="f1">iPadOS / iOS 17 及以上</li>
@@ -253,6 +259,16 @@ h2,h3.big{text-wrap:balance}
       <img class="shot-paper" src="img/sheet.jpg" alt="" width="900" height="1159">
       <div class="ipad"><img class="only-zh" src="img/scan-full-zh.jpg" alt="App 截图：拍照批改的结果"><img class="only-other" src="img/scan-full-en.jpg" alt="App screenshot: a worksheet checked from a photo"></div>
     </div>
+  </div>
+</section>
+
+<section class="film" id="video">
+  <div class="wrap film-grid">
+    <div>
+      <h2 data-i="vdH">37 秒，看看怎么用</h2>
+      <p class="sub" data-i="vdP">从打印、写字到拍照批改，都是真手写、真机画面。</p>
+    </div>
+    <video controls playsinline preload="none" poster="video/ziziwrite-zh.jpg" width="1080" height="1920" aria-label="字字练写介绍视频 / ZiziWrite video"><source src="video/ziziwrite-zh.mp4" type="video/mp4"></video>
   </div>
 </section>
 
@@ -424,6 +440,7 @@ h2,h3.big{text-wrap:balance}
 (function () {
   var T = {
     en: {
+      vdH: "See it in 37 seconds", vdP: "Print, write, check with a photo: real handwriting on real devices. The video is in Chinese.",
       navBooks: "Books", navNext: "Coming soon", soonNote: "Version 1.4.0 is coming soon. Everything shown here is 1.4.0; the App Store currently has 1.3.0.", v14: "New in 1.4.0", bkH: "Your textbook, plus extra books when you want them", bkP: "China’s national primary Chinese textbooks for grades 1–6, new and 2019 editions, are already on the shelf. Download an extra book when you want it, and remove it when you don’t. Everything written is kept.", bkc1: "The shelf: pick up where you left off", bkc2: "Add a series: one tap to download", bk1h: "Classics", bk1p: "Book of Songs (selections), Tang poems, poems from Song to Qing, Three Character Classic (selections), Hundred Family Surnames, Thousand Character Classic", bk2h: "Fun with characters", bk2p: "Things around us, nature, solar terms and festivals, idiom stories, characters that are easy to mix up", bk3h: "More common characters", bk3p: "Common characters beyond the textbooks, in 5 books by topic, such as water and plants, the body, and animals", ftH: "From first look to fully mastered", ft8h: "Brush and fountain pen", ft8p: "The brush shows how each stroke starts, presses and tapers. Or switch to the fountain pen.", phH: "Just as good on iPhone", phP: "The same books, practice and printing. Write with a finger, or print, write on paper and check it with the iPhone camera.", ph1: "Choose a book", ph2: "Learn a character", ph3: "See which stroke went wrong", ph4: "Print a week", nxTag: "Coming soon", nxH: "What we are working on", nxP: "These are still in progress and not in the app yet. Each one ships when it is ready, and plans may change.", nx1h: "Review reminders", nx1p: "A reminder on your device when characters are due for review. Off by default; a parent turns it on.", nx2h: "Where characters come from", nx2p: "See how a character changed from oracle bone, bronze and seal script to today.", nx3h: "More extra books", nx3p: "Starting with character riddles. New books can be downloaded from the shelf without updating the app.", q11: "Does it work without internet?", a11: "Yes. The textbooks are always in the app. Download an extra book once and it works offline too.",
       pn4: "A photo can’t show stroke order, so paper practice never loses points for it.", q8: "Does it cost anything?", a8: "It is free to download and use right now, with no ads and no in-app purchases.", q9: "Do I need an iPad or Apple Pencil?", a9: "No. Print from an iPhone, let your child write on paper, and take the photo with the iPhone. There is no Android version yet.", q10: "My child’s Chinese school uses a different textbook. Will it work?", a10: "Yes. Tap “Make your own”, then type or paste the characters for each lesson. You can practice and print them at your school’s pace. The built-in lists use simplified characters.",
       _title: "ZiziWrite · Chinese character handwriting practice on iPad and iPhone",
@@ -469,6 +486,7 @@ h2,h3.big{text-wrap:balance}
       privacy: "Privacy Policy", versions: "Release notes"
     },
     es: {
+      vdH: "Míralo en 37 segundos", vdP: "Imprimir, escribir y corregir con una foto: escritura real en dispositivos reales. El vídeo está en chino.",
       navBooks: "Libros", navNext: "Próximamente", soonNote: "La versión 1.4.0 llegará pronto. Todo lo que ves aquí es de la 1.4.0; en el App Store está ahora la 1.3.0.", v14: "Nuevo en 1.4.0", bkH: "Tu libro de texto, y más libros cuando quieras", bkP: "Los libros de chino de primaria de China, de 1.º a 6.º, en la edición nueva y la de 2019, ya están en la estantería. Descarga un libro extra cuando lo quieras y quítalo cuando no. Todo lo escrito se conserva.", bkc1: "La estantería: sigue donde lo dejaste", bkc2: "Añadir serie: se descarga con un toque", bk1h: "Clásicos", bk1p: "Libro de los cantos (selección), poemas Tang, poemas de Song a Qing, Clásico de los tres caracteres (selección), Cien apellidos, Clásico de los mil caracteres", bk2h: "Caracteres divertidos", bk2p: "Cosas que nos rodean, naturaleza, términos solares y fiestas, historias de modismos, caracteres fáciles de confundir", bk3h: "Más caracteres comunes", bk3p: "Caracteres comunes que no salen en los libros de texto, en 5 libros por temas: agua y plantas, el cuerpo, animales…", ftH: "Del primer vistazo al dominio total", ft8h: "Pincel y pluma", ft8p: "El pincel muestra cómo empieza, presiona y termina cada trazo. También puedes cambiar a la pluma.", phH: "Igual de bien en el iPhone", phP: "Los mismos libros, prácticas e impresión. Escribe con el dedo, o imprime, escribe en papel y revísalo con la cámara del iPhone.", ph1: "Elige un libro", ph2: "Aprende un carácter", ph3: "Mira qué trazo falló", ph4: "Imprime una semana", nxTag: "Próximamente", nxH: "En qué estamos trabajando", nxP: "Todavía está en preparación y no está en la app. Cada novedad saldrá cuando esté lista, y los planes pueden cambiar.", nx1h: "Recordatorios de repaso", nx1p: "Un aviso en tu dispositivo cuando haya caracteres por repasar. Desactivado de inicio; lo activa un adulto.", nx2h: "El origen de los caracteres", nx2p: "Mira cómo cambió un carácter desde los huesos oraculares, el bronce y el sello hasta hoy.", nx3h: "Más libros extra", nx3p: "Empezamos con adivinanzas de caracteres. Se descargan desde la estantería, sin actualizar la app.", q11: "¿Funciona sin internet?", a11: "Sí. Los libros de texto están siempre en la app. Descarga un libro extra una vez y también funciona sin conexión.",
       a10: "Sí. Toca «Crea el tuyo» y escribe o pega los caracteres de cada lección para practicar e imprimir al ritmo de la escuela. Las listas incluidas usan caracteres simplificados.",
       q10: "La escuela de chino de mi hijo usa otro libro. ¿Me sirve?",
@@ -523,6 +541,7 @@ h2,h3.big{text-wrap:balance}
       privacy: "Política de privacidad", versions: "Notas de versión"
     },
     fr: {
+      vdH: "Voyez-le en 37 secondes", vdP: "Imprimer, écrire, corriger avec une photo : une vraie écriture sur de vrais appareils. La vidéo est en chinois.",
       navBooks: "Livres", navNext: "Bientôt", soonNote: "La version 1.4.0 arrive bientôt. Tout ce qui est montré ici vient de la 1.4.0 ; l’App Store propose actuellement la 1.3.0.", v14: "Nouveau dans la 1.4.0", bkH: "Votre manuel, et d’autres livres quand vous voulez", bkP: "Les manuels chinois de l’école primaire en Chine, de la 1re à la 6e année, éditions nouvelle et 2019, sont déjà sur l’étagère. Téléchargez un livre en plus quand vous voulez, retirez-le ensuite. Tout ce qui a été écrit est conservé.", bkc1: "L’étagère : reprenez où vous en étiez", bkc2: "Ajouter une série : un geste pour télécharger", bk1h: "Classiques", bk1p: "Classique des vers (extraits), poèmes Tang, poèmes des Song aux Qing, Classique des trois caractères (extraits), Cent noms de famille, Texte des mille caractères", bk2h: "S’amuser avec les caractères", bk2p: "Les choses autour de nous, la nature, périodes solaires et fêtes, histoires d’idiomes, caractères faciles à confondre", bk3h: "Plus de caractères courants", bk3p: "Des caractères courants absents des manuels, en 5 livres par thème : eau et plantes, corps, animaux…", ftH: "De la découverte à la maîtrise totale", ft8h: "Pinceau et stylo plume", ft8p: "Le pinceau montre l’attaque, l’appui et la pointe de chaque trait. On peut aussi passer au stylo plume.", phH: "Tout aussi bien sur iPhone", phP: "Les mêmes livres, exercices et impressions. Écrivez au doigt, ou imprimez, écrivez sur papier et vérifiez avec l’appareil photo de l’iPhone.", ph1: "Choisir un livre", ph2: "Apprendre un caractère", ph3: "Voir quel trait est faux", ph4: "Imprimer une semaine", nxTag: "Bientôt", nxH: "Ce que nous préparons", nxP: "Tout cela est en préparation et n’est pas encore dans l’app. Chaque nouveauté sortira une fois prête, et les plans peuvent changer.", nx1h: "Rappels de révision", nx1p: "Un rappel sur votre appareil quand des caractères sont à réviser. Désactivé au départ ; c’est un parent qui l’active.", nx2h: "L’origine des caractères", nx2p: "Voyez comment un caractère a changé, des os oraculaires au bronze, au sceau, puis à aujourd’hui.", nx3h: "Encore plus de livres", nx3p: "Pour commencer, des devinettes de caractères. À télécharger depuis l’étagère, sans mettre à jour l’app.", q11: "L’app marche-t-elle sans internet ?", a11: "Oui. Les manuels sont toujours dans l’app. Un livre en plus se télécharge une fois, puis marche aussi hors ligne.",
       a10: "Oui. Touchez « Créer un livre », puis saisissez ou collez les caractères de chaque leçon pour vous entraîner et imprimer au rythme de l'école. Les listes fournies sont en caractères simplifiés.",
       q10: "L'école de chinois utilise un autre manuel. Est-ce possible ?",
@@ -577,6 +596,7 @@ h2,h3.big{text-wrap:balance}
       privacy: "Politique de confidentialité", versions: "Notes de version"
     },
     vi: {
+      vdH: "Xem trong 37 giây", vdP: "In, viết rồi chấm bằng ảnh: chữ viết tay thật, thiết bị thật. Video bằng tiếng Trung.",
       navBooks: "Sách", navNext: "Sắp ra mắt", soonNote: "Phiên bản 1.4.0 sắp ra mắt. Mọi nội dung và ảnh ở đây là của 1.4.0; App Store hiện có bản 1.3.0.", v14: "Mới trong 1.4.0", bkH: "Sách giáo khoa, muốn học thêm thì tải thêm sách", bkP: "Sách Ngữ văn tiểu học của Trung Quốc từ lớp 1 đến lớp 6, bản mới và bản 2019, đã có sẵn trên kệ. Muốn học cuốn nào thêm thì tải cuốn đó, không cần nữa thì bỏ ra. Những chữ đã viết vẫn được giữ.", bkc1: "Kệ sách: học tiếp từ chỗ lần trước", bkc2: "Thêm bộ sách: chạm một lần là tải", bk1h: "Văn cổ", bk1p: "Kinh Thi (trích), thơ Đường, thơ từ Tống đến Thanh, Tam tự kinh (trích), Bách gia tính, Thiên tự văn", bk2h: "Học chữ thật vui", bk2p: "Đồ vật quanh ta, thiên nhiên, tiết khí và lễ hội, truyện thành ngữ, chữ dễ viết nhầm", bk3h: "Thêm chữ thường dùng", bk3p: "Chữ thường dùng ngoài sách giáo khoa, chia thành 5 cuốn theo chủ đề: nước và cây cối, cơ thể, động vật…", ftH: "Từ làm quen đến thuộc hẳn", ft8h: "Bút lông và bút máy", ft8p: "Bút lông cho thấy rõ lúc đặt bút, nhấn bút và nét nhọn. Cũng có thể đổi sang bút máy.", phH: "Dùng trên iPhone cũng tốt", phP: "Vẫn những cuốn sách, bài luyện và bản in đó. Viết bằng ngón tay, hoặc in ra viết trên giấy rồi chụp bằng iPhone để chấm.", ph1: "Chọn sách", ph2: "Học một chữ", ph3: "Xem nét nào sai", ph4: "In chữ cho một tuần", nxTag: "Sắp ra mắt", nxH: "Những gì đang làm", nxP: "Các phần này còn đang chuẩn bị, chưa có trong app. Xong phần nào ra mắt phần đó, và kế hoạch có thể thay đổi.", nx1h: "Nhắc ôn lại", nx1p: "Nhắc bạn trên thiết bị khi có chữ cần ôn. Mặc định tắt, do phụ huynh bật.", nx2h: "Nguồn gốc chữ Hán", nx2p: "Xem một chữ thay đổi thế nào từ giáp cốt văn, kim văn, tiểu triện đến ngày nay.", nx3h: "Thêm nhiều sách", nx3p: "Bắt đầu với câu đố chữ. Tải ngay trên kệ sách, không cần cập nhật app.", q11: "Không có mạng có dùng được không?", a11: "Được. Sách giáo khoa luôn có sẵn trong app. Sách tải thêm chỉ cần tải một lần, sau đó không có mạng vẫn dùng được.",
       a10: "Được. Chạm “Tự soạn”, rồi gõ hoặc dán chữ của từng bài để luyện và in theo tiến độ của trường. Danh sách có sẵn dùng chữ giản thể.",
       q10: "Trường tiếng Trung của con tôi dùng sách khác, có dùng được không?",
@@ -631,6 +651,7 @@ h2,h3.big{text-wrap:balance}
       privacy: "Chính sách quyền riêng tư", versions: "Lịch sử phiên bản"
     },
     ko: {
+      vdH: "37초로 보는 사용법", vdP: "인쇄하고, 쓰고, 사진으로 채점하기까지 실제 손글씨와 실제 기기 화면입니다. 영상은 중국어입니다.",
       navBooks: "교재", navNext: "출시 예정", soonNote: "1.4.0 버전이 곧 나옵니다. 이 페이지의 소개와 화면은 모두 1.4.0이며, 지금 App Store에 있는 버전은 1.3.0입니다.", v14: "1.4.0 새 기능", bkH: "교과서에 더해, 원할 때 책을 추가하세요", bkP: "중국 초등 국어 교과서 1~6학년, 새 판과 2019년판이 책장에 들어 있어요. 다른 책은 필요할 때 내려받고, 필요 없으면 치우면 돼요. 쓴 글자는 그대로 남아요.", bkc1: "책장: 지난번에 하던 곳부터 이어서", bkc2: "시리즈 추가: 한 번 눌러 다운로드", bk1h: "고전", bk1p: "시경(발췌), 당시, 송·원·명·청 시, 삼자경(발췌), 백가성, 천자문", bk2h: "재미있는 한자", bk2p: "우리 주변의 사물, 자연, 절기와 명절, 성어 이야기, 헷갈리기 쉬운 글자", bk3h: "상용자 더 배우기", bk3p: "교과서에 없는 상용자를 물과 식물, 몸, 동물 같은 주제별로 5권에 담았어요", ftH: "처음 만나서 완전히 익힐 때까지", ft8h: "붓과 만년필", ft8p: "붓은 획의 시작과 누름, 날카로운 끝까지 보여 줘요. 만년필로 바꿔도 돼요.", phH: "iPhone에서도 똑같이", phP: "교재, 연습, 인쇄가 모두 같아요. 손가락으로 쓰거나, 인쇄해서 종이에 쓴 뒤 iPhone으로 찍어 확인하세요.", ph1: "교재 고르기", ph2: "글자 배우기", ph3: "어느 획이 틀렸는지 보기", ph4: "일주일 치 인쇄", nxTag: "출시 예정", nxH: "지금 준비하고 있어요", nxP: "아직 준비 중이라 앱에는 없어요. 완성되는 대로 하나씩 내놓으며, 계획은 바뀔 수 있어요.", nx1h: "복습 알림", nx1p: "복습할 글자가 있으면 기기에서 알려 줘요. 처음에는 꺼져 있고 보호자가 켜요.", nx2h: "한자의 유래", nx2p: "한 글자가 갑골문, 금문, 소전을 거쳐 오늘의 모습이 된 과정을 보여 줘요.", nx3h: "더 많은 책", nx3p: "글자 수수께끼부터 시작해요. 앱을 업데이트하지 않아도 책장에서 내려받을 수 있어요.", q11: "인터넷이 없어도 쓸 수 있나요?", a11: "네. 교과서는 항상 앱 안에 있어요. 다른 책은 한 번 내려받으면 인터넷 없이도 쓸 수 있어요.",
       a10: "네. '직접 만들기'를 누르고 단원별 글자를 입력하거나 붙여 넣으면 학교 진도에 맞춰 연습하고 인쇄할 수 있어요. 기본 글자 목록은 간체자예요.",
       q10: "아이의 중국어 학교는 다른 교재를 써요. 쓸 수 있나요?",
@@ -685,6 +706,7 @@ h2,h3.big{text-wrap:balance}
       privacy: "개인정보 처리방침", versions: "버전 기록"
     },
     ja: {
+      vdH: "37秒でわかる使い方", vdP: "印刷して、書いて、写真で採点。すべて本物の手書きと実機の画面です。動画は中国語です。",
       navBooks: "教科書", navNext: "近日公開", soonNote: "バージョン 1.4.0 をまもなく公開します。このページの説明と画面はすべて 1.4.0 のもので、App Store では現在 1.3.0 を配信中です。", v14: "1.4.0 の新機能", bkH: "教科書に加えて、読みたい本をいつでも追加", bkP: "中国の小学校国語教科書、1〜6年生の新版と2019年版が本棚に入っています。ほかの本は必要なときにダウンロードし、いらなくなったら外せます。書いた字はそのまま残ります。", bkc1: "本棚：前回の続きから", bkc2: "シリーズを追加：タップでダウンロード", bk1h: "古典", bk1p: "詩経（抜粋）、唐詩、宋・元・明・清の詩、三字経（抜粋）、百家姓、千字文", bk2h: "楽しく漢字", bk2p: "身のまわりのもの、自然、二十四節気と行事、成語の物語、まちがえやすい字", bk3h: "常用字をもっと", bk3p: "教科書にない常用字を、水と植物、体、動物などのテーマで5冊に", ftH: "はじめての字が、完全に身につくまで", ft8h: "筆と万年筆", ft8p: "筆では、起筆や押さえ、はらいの先まで表れます。万年筆にも切り替えられます。", phH: "iPhone でも同じように", phP: "教科書も練習も印刷も同じです。指で書くことも、印刷して紙に書き、iPhone で撮って確認することもできます。", ph1: "教科書を選ぶ", ph2: "一字を学ぶ", ph3: "どの画が違うか見る", ph4: "1週間分を印刷", nxTag: "近日公開", nxH: "いま準備していること", nxP: "まだ準備中で、アプリには入っていません。できたものから順に公開します。計画は変わることがあります。", nx1h: "見直しのお知らせ", nx1p: "見直す字があるとき、端末でお知らせします。最初はオフで、保護者がオンにします。", nx2h: "漢字の成り立ち", nx2p: "一つの字が甲骨文・金文・小篆から今の形になるまでを見られます。", nx3h: "もっとたくさんの本", nx3p: "まずは漢字のなぞなぞから。アプリを更新しなくても、本棚からダウンロードできます。", q11: "インターネットがなくても使えますか？", a11: "はい。教科書は常にアプリの中にあります。ほかの本も一度ダウンロードすれば、オフラインで使えます。",
       a10: "はい。「自分で作る」をタップして、課ごとに字を入力または貼り付ければ、学校の進度に合わせて練習や印刷ができます。内蔵の字は簡体字です。",
       q10: "子どもの中国語学校では別の教科書を使っています。使えますか？",
