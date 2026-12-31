@@ -1,0 +1,33 @@
+/* 网站 2027 新年主题（2026-12-31）。只改颜色和背景，不改文字和布局；由 make_theme.py 生成 */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff9ea;background:linear-gradient(165deg,#2b3f86 0%,#1c2a63 46%,#0f1740 100%)}
+.hero h1{color:#fff9ea}
+.hero .lead,.hero .facts,.hero .wrap>div>p{color:#d5dbf3}
+.hero .facts li::before{color:#ffd768}
+.hero .hero-copy .eyebrow{color:#1f2a5e;background:linear-gradient(#ffe9ab,#f0b445)}
+.hero .btn.primary{color:#1c2458;background:linear-gradient(#ffe9ab,#f0b445);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hero .btn.ghost{color:#fff9ea;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.34)}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat}
+.hero::before{background-image:url(sky-gold.svg),url(sky-blue.svg),url(sky-red.svg),url(confetti-sky.svg);background-size:clamp(110px,15vw,210px),clamp(60px,7vw,104px),clamp(74px,9vw,130px),640px;
+ background-position:calc(100% + 34px) -34px,47% 22px,-30px calc(100% + 24px),0 0;background-repeat:no-repeat,no-repeat,no-repeat,repeat}
+.hero::after{background-image:url(sky-red.svg),url(sky-gold.svg),url(sky-blue.svg);background-size:clamp(80px,10vw,150px),clamp(52px,6vw,88px),clamp(80px,10vw,140px);
+ background-position:-46px -40px,52% calc(100% - 18px),calc(100% + 40px) calc(100% - 30px)}
+@media (prefers-reduced-motion:no-preference){.hero::before{animation:ny 5s ease-in-out infinite}.hero::after{animation:ny 5s ease-in-out -2.5s infinite}}
+@keyframes ny{0%,100%{opacity:1}50%{opacity:.5}}
+.hero-grid{position:relative}
+.hero-grid::before{content:"";position:absolute;z-index:-1;right:-3%;top:-4%;width:min(52%,560px);aspect-ratio:420/150;background:url(2027.svg) center/contain no-repeat;opacity:.28;transform:rotate(-7deg)}
+/* 窄屏：“2027”放到纸的左边，不压字；中间的小烟花不放 */
+@media (max-width:880px){.hero-grid::before{display:none}.device::before{content:"";position:absolute;z-index:-1;left:-6px;top:9%;width:47%;aspect-ratio:420/150;background:url(2027.svg) center/contain no-repeat;opacity:.42;transform:rotate(-7deg)}
+.hero::before{background-size:110px,0,80px,640px;background-position:calc(100% + 52px) -46px,0 0,-34px calc(100% + 30px),0 0}.hero::after{background-size:80px,0,90px;background-position:-46px -44px,0 0,calc(100% + 44px) calc(100% + 26px)}}
+/* 版本记录和隐私政策页的标题栏矮，只留两角的烟花 */
+header.hero::before{background-size:clamp(90px,12vw,150px),0,0,640px}header.hero::after{background-size:0,0,clamp(60px,8vw,100px)}
+/* 标识换成 2027 新年图标，和 App 的桌面图标同一张 */
+.brand img{content:url(icon.png)}
+.seal{background:url(icon.png) center/contain no-repeat;border-radius:22.5%}.seal *{display:none}
+/* 下面各段：纸上淡淡的烟花和彩纸，和 App 里的背景一样 */
+.film,.paper,.marks,.books,.features,.phones,.parents,.next,.faq{background-repeat:no-repeat}
+.film,.books,.faq{background-image:url(paper-gold.svg),url(paper-blue.svg),url(confetti-paper.svg);background-size:clamp(96px,14vw,200px),clamp(56px,7vw,100px),720px;background-position:calc(100% + 40px) 10px,calc(100% - clamp(90px,14vw,210px)) 14px,0 0;background-repeat:no-repeat,no-repeat,repeat}
+.features,.paper{background-image:url(paper-red.svg),url(paper-gold.svg);background-size:clamp(90px,13vw,180px),clamp(56px,7vw,96px);background-position:calc(100% + 36px) 18px,calc(100% - clamp(84px,13vw,190px)) 12px}
+.parents,.next{background-image:url(paper-blue.svg),url(paper-red.svg);background-size:clamp(90px,13vw,180px),clamp(56px,7vw,96px);background-position:-50px calc(100% + 40px),calc(100% + 24px) 20px}
+.contact{background:url(sky-gold.svg) -40px -30px/clamp(110px,16vw,210px) no-repeat,url(sky-red.svg) calc(100% + 36px) calc(100% + 30px)/clamp(110px,16vw,200px) no-repeat,url(sky-blue.svg) calc(100% - 13vw) 12px/clamp(48px,6vw,90px) no-repeat,linear-gradient(165deg,#2b3f86,#0f1740)}
+.contact h2{color:#fff9ea}
+.contact .mail{color:#1c2458;background:linear-gradient(#ffe9ab,#f0b445)}
