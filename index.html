@@ -988,5 +988,14 @@ document.querySelectorAll(".blist-tabs button").forEach(function (b) {
   });
 });
 </script>
+<script>
+/* 滑近视频就先开始下载，点播放时不用等 */
+(function () {
+  var v = document.querySelector("video[data-v]");
+  if (!v || !("IntersectionObserver" in window)) return;
+  var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { v.preload = "auto"; o.disconnect(); } }, { rootMargin: "400px" });
+  o.observe(v);
+})();
+</script>
 </body>
 </html>
